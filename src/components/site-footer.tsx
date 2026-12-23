@@ -31,6 +31,16 @@ export function SiteFooter() {
           <Link href="/app" className="muted">Dashboard</Link>
         </div>
       </div>
+      <div className="border-t border-[var(--line)]">
+        <div className="container-dg py-5 flex flex-wrap items-center justify-between gap-3 text-sm muted">
+          <span>&copy; {new Date().getFullYear()} MailDNSCheck</span>
+          <nav className="flex flex-wrap gap-5" aria-label="Legal">
+            <Link href="/support">Support</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+          </nav>
+        </div>
+      </div>
     </footer>
   );
 }
