@@ -1,0 +1,54 @@
+"use client";
+
+import { FormEvent, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { safeInternalPath } from "@/lib/safe-redirect";
+
+export function AuthForm({ mode }: { mode: "login" | "signup" }) {
+  const params = useSearchParams();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage(null);
+    const response = await fetch(mode === "signup" ? "/api/auth/signup" : "/api/auth/login", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email, password, domain: params.get("domain") }),
+    });
+    const data = await response.json();
+    setBusy(false);
+    if (!response.ok) {
+      setMessage(data.error || "Request failed");
+      return;
+    }
+    window.location.assign(safeInternalPath(params.get("next")));
+  }
+
+  async function sendMagic() {
+    setBusy(true);
+    setMessage(null);
+    const response = await fetch("/api/auth/magic-link", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+    const data = await response.json();
+    setBusy(false);
+    setMessage(data.message || data.error || "Check your email");
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="card p-6 grid gap-3 max-w-md">
+      <input className="input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <input className="input" type="password" required minLength={8} placeholder="Password (8+ characters)" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button className="btn btn-primary" disabled={busy} type="submit">{mode === "signup" ? "Create account" : "Log in"}</button>
+      <button className="btn btn-ghost" disabled={busy || !email} type="button" onClick={sendMagic}>Email me a magic link</button>
+      {message ? <p className="text-sm muted">{message}</p> : null}
+    </form>
+  );
+}
