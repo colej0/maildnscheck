@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Plan {
+  FREE
+  STARTER
+  AGENCY
+  MSP
+}
+
+model User {
+  id               String        @id @default(cuid())
+  email            String        @unique
+  passwordHash     String?
+  stripeCustomerId String?       @unique
+  plan             Plan          @default(FREE)
+  alertEmail       Boolean       @default(true)
+  alertWebhookUrl  String?
+  whiteLabel       Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  subscription     Subscription?
+  domains          Domain[]
+  magicLinks       MagicLink[]
+}
+
+model Subscription {
+  id                   String    @id @default(cuid())
+  userId               String    @unique
+  stripeSubscriptionId String    @unique
+  status               String
+  priceId              String?
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Domain {
+  id              String        @id @default(cuid())
+  userId          String
+  hostname        String
+  ruaToken        String        @unique
+  shareToken      String        @unique
+  score           Int?
+  dmarcPolicy     String?
+  spfLookups      Int?
+  blacklisted     Boolean       @default(false)
+  sslExpiresAt    DateTime?
+  lastCheckedAt   DateTime?
+  lastResultJson  Json?
+  customSelector  String?
+  alertWebhookUrl String?
+  alertEmail      String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  snapshots       DnsSnapshot[]
+  alerts          AlertEvent[]
+  dmarcReports    DmarcReport[]
+
+  @@unique([userId, hostname])
+  @@index([userId])
+}
+
+model DnsSnapshot {
+  id          String   @id @default(cuid())
+  domainId    String
+  rawJson     Json
+  hash        String
+  diffSummary String?
+  score       Int
+  checkedAt   DateTime @default(now())
+  domain      Domain   @relation(fields: [domainId], references: [id], onDelete: Cascade)
+
+  @@index([domainId, checkedAt])
+}
+
+model AlertEvent {
+  id          String    @id @default(cuid())
+  domainId    String
+  severity    String
+  type        String
+  message     String
+  deliveredAt DateTime?
+  createdAt   DateTime  @default(now())
+  domain      Domain    @relation(fields: [domainId], references: [id], onDelete: Cascade)
+
+  @@index([domainId, createdAt])
+}
+
+model DmarcReport {
+  id             String   @id @default(cuid())
+  domainId       String
+  orgName        String
+  reportId       String
+  dateBegin      DateTime
+  dateEnd        DateTime
+  totalMessages  Int
+  passedMessages Int
+  failedMessages Int
+  rawSummaryJson Json
+  createdAt      DateTime @default(now())
+  domain         Domain   @relation(fields: [domainId], references: [id], onDelete: Cascade)
+
+  @@unique([domainId, orgName, reportId])
+  @@index([domainId, dateBegin])
+}
+
+model MagicLink {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
