@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/env";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--line)] mt-20">
-      <div className="container-dg py-10 grid md:grid-cols-4 gap-8 text-sm">
+      <div className="container-dg py-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-sm">
         <div>
           <div className="font-semibold mb-2">MailDNSCheck</div>
           <p className="muted">24/7 DMARC, SPF, DKIM, blacklist, and SSL monitoring for teams that cannot afford silent bounces.</p>
@@ -23,6 +23,22 @@ export function SiteFooter() {
           <Link href="/errors" className="muted">Bounce fixes</Link>
           <Link href="/compare" className="muted">Comparisons</Link>
           <Link href="/pricing" className="muted">Pricing</Link>
+        </div>
+        <div className="grid gap-2">
+          <div className="font-semibold">Free tools</div>
+          <Link href="/spf-checker" className="muted">SPF record checker</Link>
+          <Link href="/dmarc-checker" className="muted">DMARC record checker</Link>
+          <Link href="/dkim-checker" className="muted">DKIM selector checker</Link>
+          <Link href="/blacklist-checker" className="muted">Blacklist checker</Link>
+          <Link href="/spf-generator" className="muted">SPF record generator</Link>
+          <Link href="/dmarc-generator" className="muted">DMARC record generator</Link>
+        </div>
+        <div className="grid gap-2">
+          <div className="font-semibold">Compare</div>
+          <Link href="/for/agencies" className="muted">For agencies &amp; MSPs</Link>
+          <Link href="/vs/mxtoolbox" className="muted">vs MxToolbox</Link>
+          <Link href="/vs/easydmarc" className="muted">vs EasyDMARC</Link>
+          <Link href="/vs/dmarcian" className="muted">vs dmarcian</Link>
         </div>
         <div className="grid gap-2">
           <div className="font-semibold">Product</div>

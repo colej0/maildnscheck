@@ -19,6 +19,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/spf-checker",
     "/tools/dkim-checker",
     "/tools/blacklist-checker",
+    "/spf-checker",
+    "/dmarc-checker",
+    "/dkim-checker",
+    "/blacklist-checker",
+    "/spf-generator",
+    "/dmarc-generator",
+    "/for/agencies",
+    "/vs/mxtoolbox",
+    "/vs/easydmarc",
+    "/vs/dmarcian",
   ];
   return [...staticPaths, ...allSeoPaths()].map((path) => ({
     url: `${base}${path}`,
