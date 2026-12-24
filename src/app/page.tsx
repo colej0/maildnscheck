@@ -36,6 +36,16 @@ export default async function HomePage() {
           <span>Native DNS + TLS checks</span>
           <span>10 domains for $29/mo</span>
         </div>
+        <div className="mt-5">
+          <a
+            href="https://chromewebstore.google.com/detail/maildnscheck-%E2%80%94-instant-sp/aoaehopgmdmmcafgepphoickaommldok"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost text-sm"
+          >
+            Add to Chrome — free extension for instant SPF, DKIM &amp; DMARC checks
+          </a>
+        </div>
       </section>
 
       <section className="container-dg grid md:grid-cols-3 gap-4">

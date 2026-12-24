@@ -19,6 +19,14 @@ export async function SiteHeader() {
           <Link href="/pricing">Pricing</Link>
         </nav>
         <div className="flex items-center gap-2">
+          <a
+            href="https://chromewebstore.google.com/detail/maildnscheck-%E2%80%94-instant-sp/aoaehopgmdmmcafgepphoickaommldok"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost text-sm hidden sm:inline-flex"
+          >
+            Add to Chrome
+          </a>
           {session ? (
             <Link href="/app" className="btn btn-primary text-sm">Dashboard</Link>
           ) : (

@@ -45,6 +45,9 @@ export function SiteFooter() {
           <Link href="/signup" className="muted">Start free</Link>
           <Link href="/login" className="muted">Log in</Link>
           <Link href="/app" className="muted">Dashboard</Link>
+          <a href="https://chromewebstore.google.com/detail/maildnscheck-%E2%80%94-instant-sp/aoaehopgmdmmcafgepphoickaommldok" target="_blank" rel="noopener noreferrer" className="muted">
+            Add to Chrome
+          </a>
         </div>
       </div>
       <div className="border-t border-[var(--line)]">
