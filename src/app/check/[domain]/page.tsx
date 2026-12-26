@@ -39,7 +39,7 @@ export default async function CheckPage({
   return (
     <div className="container-dg py-10 grid gap-6">
       <DomainGrader placeholder={domain} showSelector cta="Re-check" />
-      <CheckReport result={result} />
+      <CheckReport result={result} showChromeCta />
     </div>
   );
 }

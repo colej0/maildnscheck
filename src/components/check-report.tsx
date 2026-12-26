@@ -17,11 +17,13 @@ export function CheckReport({
   monitorHref,
   showCta = true,
   whiteLabel = false,
+  showChromeCta = false,
 }: {
   result: InspectionResult;
   monitorHref?: string;
   showCta?: boolean;
   whiteLabel?: boolean;
+  showChromeCta?: boolean;
 }) {
   return (
     <div className="grid gap-6">
@@ -33,6 +35,23 @@ export function CheckReport({
         </div>
         <ScoreRing score={result.score} grade={result.grade} />
       </div>
+
+      {showChromeCta && !whiteLabel ? (
+        <div className="card px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-sm">
+            <span className="font-semibold">Check any tab in 1 click</span>
+            <span className="muted"> · Run SPF, DKIM &amp; DMARC checks on the site you&apos;re viewing, right from Chrome.</span>
+          </div>
+          <a
+            href="https://chromewebstore.google.com/detail/maildnscheck-%E2%80%94-instant-sp/aoaehopgmdmmcafgepphoickaommldok"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost whitespace-nowrap text-sm"
+          >
+            Add to Chrome →
+          </a>
+        </div>
+      ) : null}
 
       {showCta ? (
         <div className="card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
