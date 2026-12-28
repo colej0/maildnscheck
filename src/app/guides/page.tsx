@@ -16,6 +16,21 @@ export default function GuidesIndex() {
           </Link>
         ))}
       </div>
+      <h2 className="text-2xl font-semibold mt-12">DNS fix guides</h2>
+      <div className="grid md:grid-cols-2 gap-3 mt-4">
+        {[
+          ["/guides/google-workspace-dmarc", "Google Workspace", "How to Set Up SPF, DKIM & DMARC for Google Workspace"],
+          ["/guides/microsoft-365-dmarc", "Microsoft 365", "How to Set Up SPF, DKIM & DMARC for Microsoft 365"],
+          ["/guides/shopify-email-dmarc", "Shopify", "How to Fix Shopify Email Authentication (SPF, DKIM & DMARC)"],
+          ["/guides/fix-spf-permerror", "SPF troubleshooting", "How to Fix SPF PermError (Too Many DNS Lookups)"],
+          ["/guides/dmarc-quarantine-to-reject", "DMARC enforcement", "How to Safely Move DMARC from p=none to p=quarantine and p=reject"],
+        ].map(([href, platform, title]) => (
+          <Link key={href} href={href} className="card p-4">
+            <div className="font-medium">{platform}</div>
+            <div className="text-sm muted mt-1">{title}</div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { configState, isStripeConfigured } from "@/lib/env";
 import { SettingsForm } from "@/components/settings-form";
+import { ApiKeysPanel } from "@/components/api-keys-panel";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Settings" };
@@ -19,6 +20,7 @@ export default async function SettingsPage() {
         whiteLabel={user.whiteLabel}
         plan={user.plan}
       />
+      <ApiKeysPanel plan={user.plan} />
       <div className="card p-5">
         <h2 className="font-semibold">Billing</h2>
         {isStripeConfigured() ? (

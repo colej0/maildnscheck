@@ -28,6 +28,7 @@ model User {
   subscription     Subscription?
   domains          Domain[]
   magicLinks       MagicLink[]
+  apiKeys          ApiKey[]
 }
 
 model Subscription {
@@ -121,4 +122,18 @@ model MagicLink {
   usedAt    DateTime?
   createdAt DateTime  @default(now())
   user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ApiKey {
+  id         String    @id @default(cuid())
+  userId     String
+  name       String
+  keyPrefix  String
+  keyHash    String    @unique
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  revokedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

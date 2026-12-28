@@ -72,6 +72,23 @@ export default function SupportPage() {
         ))}
       </div>
 
+      <h2 className="text-2xl font-semibold mt-10" id="rest-api">REST API (MSP plan)</h2>
+      <div className="card p-5 mt-4 grid gap-3 text-sm">
+        <p className="muted">
+          The MSP plan ($149/mo or $1,500/yr) includes REST API access. Create an API key in{" "}
+          <Link href="/app/settings#api-keys" className={linkClass}>Settings</Link>, then send it as a Bearer token.
+          Keys are shown once and stored only as a SHA-256 hash; revoke a key anytime from Settings.
+        </p>
+        <pre className="mono text-xs overflow-x-auto whitespace-pre">{`curl -H "Authorization: Bearer mdc_live_YOUR_API_KEY" \\
+  "https://maildnscheck.com/api/v1/check?domain=example.com&selector=google"`}</pre>
+        <ul className="grid gap-1 muted">
+          <li><span className="mono">domain</span> (required): the domain to check, for example <span className="mono">example.com</span>.</li>
+          <li><span className="mono">selector</span> (optional): a custom DKIM selector to check in addition to common selectors.</li>
+          <li>Response JSON: <span className="mono">domain</span>, <span className="mono">score</span>, <span className="mono">grade</span>, <span className="mono">spf</span>, <span className="mono">dmarc</span>, <span className="mono">dkim</span>, <span className="mono">mx</span>, <span className="mono">blacklists</span>, <span className="mono">issues</span>, <span className="mono">fixes</span>, <span className="mono">checkedAt</span>.</li>
+          <li>Errors: <span className="mono">401</span> missing, invalid, or revoked key; <span className="mono">403</span> account is not on the MSP plan; <span className="mono">400</span> invalid domain or selector; <span className="mono">429</span> over 60 requests per minute per key.</li>
+        </ul>
+      </div>
+
       <p className="muted mt-8 text-sm">
         More reading: <Link href="/guides" className={linkClass}>setup guides</Link> and <Link href="/errors" className={linkClass}>bounce fixes</Link>.
       </p>

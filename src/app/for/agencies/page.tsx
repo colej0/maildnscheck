@@ -23,6 +23,7 @@ const rows: Array<[string, string, string, string]> = [
   ["History", "90 days", "1 year", "2 years"],
   ["DMARC RUA ingestion", "Included", "Included", "Included"],
   ["White-label shareable reports", "—", "Included", "Included"],
+  ["REST API access", "—", "—", "Included"],
 ];
 
 export default function Page() {
@@ -44,7 +45,7 @@ export default function Page() {
         <div className="card p-6">
           <div className="text-sm muted">MSP</div>
           <div className="text-3xl font-semibold mt-1">$149<span className="text-base muted">/mo</span></div>
-          <p className="muted mt-2">200 domains, 15-minute critical checks, 2-year history, and white-label reports.</p>
+          <p className="muted mt-2">200 domains, 15-minute critical checks, 2-year history, white-label reports, and REST API access.</p>
           <Link href="/pricing" className="btn btn-ghost mt-4 text-sm">See MSP plan</Link>
         </div>
       </section>

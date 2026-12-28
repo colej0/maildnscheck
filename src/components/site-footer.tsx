@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from "@/lib/env";
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--line)] mt-20">
-      <div className="container-dg py-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-sm">
+      <div className="container-dg py-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-8 text-sm">
         <div>
           <div className="font-semibold mb-2">MailDNSCheck</div>
           <p className="muted">24/7 DMARC, SPF, DKIM, blacklist, and SSL monitoring for teams that cannot afford silent bounces.</p>
@@ -23,6 +23,14 @@ export function SiteFooter() {
           <Link href="/errors" className="muted">Bounce fixes</Link>
           <Link href="/compare" className="muted">Comparisons</Link>
           <Link href="/pricing" className="muted">Pricing</Link>
+        </div>
+        <div className="grid gap-2">
+          <div className="font-semibold">Guides</div>
+          <Link href="/guides/google-workspace-dmarc" className="muted">Google Workspace DMARC</Link>
+          <Link href="/guides/microsoft-365-dmarc" className="muted">Microsoft 365 DMARC</Link>
+          <Link href="/guides/shopify-email-dmarc" className="muted">Shopify email authentication</Link>
+          <Link href="/guides/fix-spf-permerror" className="muted">Fix SPF PermError</Link>
+          <Link href="/guides/dmarc-quarantine-to-reject" className="muted">DMARC none to reject</Link>
         </div>
         <div className="grid gap-2">
           <div className="font-semibold">Free tools</div>
