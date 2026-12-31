@@ -1,6 +1,6 @@
+import { pageMetadata } from "@/components/seo-landing";
 import { notFound } from "next/navigation";
 import { DomainGrader } from "@/components/domain-grader";
-import { JsonLd } from "@/components/json-ld";
 import { ERRORS, getError } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = getError(slug);
   if (!page) return {};
-  return { title: page.title, description: page.description };
+  return pageMetadata(page.title, page.description, `/errors/${page.slug}`);
 }
 
 export default async function ErrorFixPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,17 +20,6 @@ export default async function ErrorFixPage({ params }: { params: Promise<{ slug:
   if (!page) notFound();
   return (
     <article className="container-dg py-14 max-w-3xl">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: page.faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: { "@type": "Answer", text: faq.a },
-          })),
-        }}
-      />
       <p className="text-sm text-[var(--accent)] font-semibold">{page.code}</p>
       <h1 className="text-4xl font-semibold mt-2">{page.title}</h1>
       <p className="muted mt-4">{page.cause}</p>

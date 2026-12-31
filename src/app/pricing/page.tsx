@@ -1,8 +1,13 @@
+import { pageMetadata } from "@/components/seo-landing";
 import { PricingTable } from "@/components/pricing-table";
 import { isStripeConfigured } from "@/lib/env";
 import { readSession } from "@/lib/auth";
 
-export const metadata = { title: "Pricing" };
+export const metadata = pageMetadata(
+  "Pricing: Free, Starter, Agency & MSP Plans",
+  "MailDNSCheck pricing: free for 1 monitored domain, Starter $29/mo for 10 domains, Agency $79/mo for 50, MSP $149/mo for 200. Annual billing saves about two months.",
+  "/pricing",
+);
 
 export default async function PricingPage() {
   const session = await readSession();

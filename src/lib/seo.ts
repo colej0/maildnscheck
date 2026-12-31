@@ -1,3 +1,4 @@
+import { MERGED_COMPARE_PATHS, MERGED_GUIDE_PATHS } from "@/lib/seo-redirects";
 export type Faq = { q: string; a: string };
 
 export type GuidePage = {
@@ -147,16 +148,16 @@ function e(slug: string, code: string, title: string, cause: string): ErrorPage 
 
 export const COMPARES: ComparePage[] = [
   c("easydmarc", "EasyDMARC", "$44.99/mo", "2 domains"),
-  c("dmarcian", "dmarcian", "$24–$199/mo", "2–8 domains"),
+  c("dmarcian", "dmarcian", "Basic $24/mo", "up to 2 active domains"),
   c("mxtoolbox", "MXToolbox Delivery Center", "$129/mo", "5 domains"),
   c("powerdmarc", "PowerDMARC", "Per-domain paid tiers", "Limited starter domains"),
   c("valimail", "Valimail", "Enterprise pricing", "Sales-led"),
-  c("glockapps", "GlockApps", "Credit packs + subscriptions", "Inbox tests, not 24/7 DNS"),
-  c("postmark-dmarc", "Postmark DMARC", "Paid weekly digests", "Reporting only"),
+  c("glockapps", "GlockApps", "Essential $59/mo", "Paid plans from $59/mo"),
+  c("postmark-dmarc", "Postmark DMARC", "$14/mo per domain", "Reporting only"),
   c("dmarc-analyzer", "DMARC Analyzer", "Enterprise pricing", "Sales-led"),
   c("fraudmarc", "Fraudmarc", "Paid community + enterprise", "Varies"),
   c("ondmarc", "OnDMARC", "Enterprise pricing", "Sales-led"),
-  c("uriports", "URIports", "Usage-based reporting", "Report volume"),
+  c("uriports", "URIports", "Pebble USD 7/mo", "Reporting plans from USD 7/mo"),
   c("dmarcadvisor", "DMARC Advisor", "Managed service pricing", "Sales-led"),
 ];
 
@@ -196,8 +197,8 @@ export function getCompare(slug: string) {
 
 export function allSeoPaths() {
   return [
-    ...GUIDES.map((page) => `/guides/${page.slug}`),
+    ...GUIDES.filter((page) => !MERGED_GUIDE_PATHS[page.slug]).map((page) => `/guides/${page.slug}`),
     ...ERRORS.map((page) => `/errors/${page.slug}`),
-    ...COMPARES.map((page) => `/compare/${page.slug}`),
+    ...COMPARES.filter((page) => !MERGED_COMPARE_PATHS[page.slug]).map((page) => `/compare/${page.slug}`),
   ];
 }

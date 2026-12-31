@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DmarcGenerator } from "@/components/dmarc-generator";
-import { JsonLd } from "@/components/json-ld";
-import { FaqSection, MonitorCta, RelatedLinks, Section, TOOL_LINKS, pageMetadata, type Faq } from "@/components/seo-landing";
+import { FaqSection, MonitorCta, RelatedLinks, Section, TOOL_LINKS, pageMetadata } from "@/components/seo-landing";
+import { dmarcGeneratorFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "DMARC Record Generator",
@@ -9,18 +9,10 @@ export const metadata = pageMetadata(
   "/dmarc-generator",
 );
 
-const faqs: Faq[] = [
-  { q: "Which DMARC policy should I start with?", a: "Most domains start with p=none so they can collect reports without affecting delivery. After confirming legitimate senders pass SPF or DKIM in alignment, move to quarantine and then reject." },
-  { q: "Where do I publish the generated record?", a: "Add a TXT record with the host _dmarc.yourdomain.com (some DNS hosts only want _dmarc) and paste the generated value." },
-  { q: "What does the sp tag do?", a: "sp sets the policy for subdomains. If it is omitted, subdomains use the policy in p." },
-  { q: "What is the difference between relaxed and strict alignment?", a: "Relaxed alignment lets a subdomain of the From domain pass. Strict alignment requires an exact domain match. Relaxed is the default." },
-  { q: "Can I send DMARC reports to MailDNSCheck?", a: "Yes. On paid plans, MailDNSCheck ingests DMARC aggregate reports. Add dmarc@maildnscheck.com as a rua address, alongside any existing rua address." },
-];
 
 export default function Page() {
   return (
     <article className="container-dg py-14">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "DMARC Record Generator", url: "/dmarc-generator", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }} />
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Free DMARC tool</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">DMARC Record Generator</h1>
       <p className="muted text-lg mt-4 max-w-2xl">Build a valid DMARC TXT record in your browser. Pick the policy, subdomain policy, percentage, reporting addresses, and alignment, then copy the record for _dmarc.yourdomain.com.</p>

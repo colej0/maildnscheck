@@ -1,7 +1,12 @@
+import { pageMetadata } from "@/components/seo-landing";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth-form";
 
-export const metadata = { title: "Log in" };
+export const metadata = pageMetadata(
+  "Log in",
+  "Log in to your MailDNSCheck dashboard to manage monitored domains, review DMARC reports, and update alert settings.",
+  "/login",
+);
 
 export default function LoginPage() {
   return (

@@ -1,5 +1,6 @@
-import { Section, ToolLanding, pageMetadata, type Faq } from "@/components/seo-landing";
+import { Section, ToolLanding, pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
+import { blacklistCheckerFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "Free Domain & Mail Server Blacklist Checker",
@@ -7,13 +8,6 @@ export const metadata = pageMetadata(
   "/blacklist-checker",
 );
 
-const faqs: Faq[] = [
-  { q: "What is an email blacklist?", a: "A DNS blacklist (DNSBL) is a list of IP addresses or domains associated with spam. Many receiving mail servers check these lists and may reject or spam-folder mail from listed senders." },
-  { q: "Which blacklists does this checker query?", a: "It resolves the IPv4 addresses behind your domain's MX records and queries Spamhaus ZEN, SpamCop, Barracuda, and SORBS." },
-  { q: "Why does the checker look at MX IP addresses?", a: "MX records point to the mail servers that receive mail for a domain. Their IP addresses are a public signal of the domain's mail infrastructure. If a list refuses or rate-limits the query, the result is shown as unavailable rather than listed." },
-  { q: "What should I do if an IP is listed?", a: "Find and fix the cause first, such as a compromised account or a misconfigured server, then follow the delisting process published by that blacklist operator." },
-  { q: "Is the blacklist checker free?", a: "Yes. You can check any domain without an account." },
-];
 
 export default function Page() {
   return (

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
 import { SUPPORT_EMAIL } from "@/lib/env";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms of Service for MailDNSCheck (maildnscheck.com) and the MailDNSCheck Chrome extension.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata("Terms of Service", "Terms of Service for MailDNSCheck (maildnscheck.com) and the MailDNSCheck Chrome extension.", "/terms");
 
 const linkClass = "underline underline-offset-4";
 const listClass = "muted mt-3 grid gap-2 list-disc pl-5";

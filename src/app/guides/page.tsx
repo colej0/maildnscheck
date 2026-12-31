@@ -1,7 +1,13 @@
+import { pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
 import { GUIDES } from "@/lib/seo";
+import { guideHref } from "@/lib/seo-redirects";
 
-export const metadata = { title: "DMARC, SPF & DKIM setup guides" };
+export const metadata = pageMetadata(
+  "DMARC, SPF & DKIM setup guides",
+  "Step-by-step SPF, DKIM, and DMARC setup guides for Google Workspace, Microsoft 365, Shopify, Klaviyo, SendGrid, Mailchimp, and other mailbox providers and ESPs.",
+  "/guides",
+);
 
 export default function GuidesIndex() {
   return (
@@ -10,7 +16,7 @@ export default function GuidesIndex() {
       <p className="muted mt-3">Copy-paste authentication setup for the mailbox providers and ESPs that actually send your mail.</p>
       <div className="grid md:grid-cols-2 gap-3 mt-8">
         {GUIDES.map((guide) => (
-          <Link key={guide.slug} href={`/guides/${guide.slug}`} className="card p-4">
+          <Link key={guide.slug} href={guideHref(guide.slug)} className="card p-4">
             <div className="font-medium">{guide.platform}</div>
             <div className="text-sm muted mt-1">{guide.title}</div>
           </Link>

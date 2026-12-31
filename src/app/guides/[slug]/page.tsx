@@ -1,6 +1,7 @@
+import { GUIDES_UPDATED_ISO, GUIDES_UPDATED_LABEL } from "@/lib/site-dates";
+import { pageMetadata } from "@/components/seo-landing";
 import { notFound } from "next/navigation";
 import { DomainGrader } from "@/components/domain-grader";
-import { JsonLd } from "@/components/json-ld";
 import { GUIDES, getGuide } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) return {};
-  return { title: guide.title, description: guide.description };
+  return pageMetadata(guide.title, guide.description, `/guides/${guide.slug}`);
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,27 +21,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!guide) notFound();
   return (
     <article className="container-dg py-14 max-w-3xl">
-      <JsonLd
-        data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            name: guide.title,
-            step: guide.steps.map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
-          },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: guide.faqs.map((faq) => ({
-              "@type": "Question",
-              name: faq.q,
-              acceptedAnswer: { "@type": "Answer", text: faq.a },
-            })),
-          },
-        ]}
-      />
       <p className="text-sm text-[var(--accent)] font-semibold">{guide.platform}</p>
       <h1 className="text-4xl font-semibold mt-2">{guide.title}</h1>
+      <p className="muted text-sm mt-3">
+        By MailDNSCheck · <time dateTime={GUIDES_UPDATED_ISO}>Updated {GUIDES_UPDATED_LABEL}</time>
+      </p>
       <p className="muted mt-4">{guide.summary}</p>
       <div className="mt-6">
         <DomainGrader placeholder="yourdomain.com" cta="Grade this stack" />

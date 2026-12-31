@@ -1,5 +1,6 @@
-import { Section, ToolLanding, pageMetadata, type Faq } from "@/components/seo-landing";
+import { Section, ToolLanding, pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
+import { dmarcCheckerFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "Free DMARC Record Checker & Policy Analyzer",
@@ -7,13 +8,6 @@ export const metadata = pageMetadata(
   "/dmarc-checker",
 );
 
-const faqs: Faq[] = [
-  { q: "Where is a DMARC record published?", a: "DMARC is published as a TXT record at _dmarc.yourdomain.com and starts with v=DMARC1." },
-  { q: "What do p=none, p=quarantine, and p=reject mean?", a: "p=none only collects reports. p=quarantine asks receivers to send failing mail to spam. p=reject asks receivers to reject failing mail." },
-  { q: "What is DMARC alignment?", a: "DMARC passes when SPF or DKIM passes and the domain it authenticates matches the domain in the From address. adkim and aspf set whether that match must be exact (strict) or can be a subdomain (relaxed)." },
-  { q: "Why am I not receiving DMARC reports?", a: "Reports only go to addresses in the rua tag. If rua points to another organization's domain, that domain must publish a record authorizing your domain to send reports there." },
-  { q: "Is the DMARC checker free?", a: "Yes. You can check any domain without an account." },
-];
 
 export default function Page() {
   return (

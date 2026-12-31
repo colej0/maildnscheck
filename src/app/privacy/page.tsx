@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
 import { SUPPORT_EMAIL } from "@/lib/env";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How MailDNSCheck handles data on maildnscheck.com and in the MailDNSCheck Chrome extension.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata: Metadata = pageMetadata("Privacy Policy", "How MailDNSCheck handles data on maildnscheck.com and in the MailDNSCheck Chrome extension.", "/privacy");
 
 const linkClass = "underline underline-offset-4";
 const listClass = "muted mt-3 grid gap-2 list-disc pl-5";

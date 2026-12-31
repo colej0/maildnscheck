@@ -11,10 +11,10 @@ export async function SiteHeader() {
           MailDNSCheck
         </Link>
         <nav className="hidden md:flex items-center gap-5 text-sm muted">
-          <Link href="/tools/dmarc-checker">DMARC</Link>
-          <Link href="/tools/spf-checker">SPF</Link>
-          <Link href="/tools/dkim-checker">DKIM</Link>
-          <Link href="/tools/blacklist-checker">Blacklist</Link>
+          <Link href="/dmarc-checker">DMARC</Link>
+          <Link href="/spf-checker">SPF</Link>
+          <Link href="/dkim-checker">DKIM</Link>
+          <Link href="/blacklist-checker">Blacklist</Link>
           <Link href="/guides">Guides</Link>
           <Link href="/pricing">Pricing</Link>
         </nav>

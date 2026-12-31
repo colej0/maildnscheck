@@ -1,5 +1,6 @@
-import { Section, ToolLanding, pageMetadata, type Faq } from "@/components/seo-landing";
+import { Section, ToolLanding, pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
+import { dkimCheckerFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "Free DKIM Record Lookup & Selector Checker",
@@ -7,13 +8,6 @@ export const metadata = pageMetadata(
   "/dkim-checker",
 );
 
-const faqs: Faq[] = [
-  { q: "What is a DKIM selector?", a: "A selector is a label that lets a domain publish several DKIM keys. The public key is stored at selector._domainkey.yourdomain.com, and the selector is named in the DKIM-Signature header of each message." },
-  { q: "How do I find my DKIM selector?", a: "Check your email provider's DKIM setup page, or open the headers of a message you sent and look for the s= value in the DKIM-Signature header. Enter it in the custom selector field." },
-  { q: "Which selectors does the checker try?", a: "It probes common selectors including google, selector1, selector2, default, k1, s1, s2, resend, mail, dkim, mandrill, shopify, klaviyo, and pm, plus any custom selector you enter." },
-  { q: "What does a revoked DKIM key look like?", a: "A DKIM record with an empty p= tag means the key has been revoked and signatures using that selector will fail." },
-  { q: "Is the DKIM checker free?", a: "Yes. You can check any domain without an account." },
-];
 
 export default function Page() {
   return (

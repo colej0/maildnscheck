@@ -1,16 +1,25 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/structured-data";
 import { DomainGrader } from "@/components/domain-grader";
-import { JsonLd } from "@/components/json-ld";
 
 export type Faq = { q: string; a: string };
 
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+  options: { index?: boolean } = {},
+): Metadata {
+  const url = absoluteUrl(path);
+  const fullTitle = `${title} · MailDNSCheck`;
   return {
     title,
     description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: "website" },
+    alternates: { canonical: url },
+    openGraph: { title: fullTitle, description, url, type: "website", siteName: "MailDNSCheck" },
+    twitter: { card: "summary", title: fullTitle, description },
+    ...(options.index === false ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -29,7 +38,6 @@ export function faqJsonLd(faqs: Faq[]) {
 export function FaqSection({ faqs }: { faqs: Faq[] }) {
   return (
     <section className="mt-12 max-w-3xl">
-      <JsonLd data={faqJsonLd(faqs)} />
       <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
       <div className="grid gap-3 mt-4">
         {faqs.map((faq) => (
@@ -104,17 +112,6 @@ export function ToolLanding({
 }) {
   return (
     <article className="container-dg py-14">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebApplication",
-          name: h1,
-          url: path,
-          applicationCategory: "UtilitiesApplication",
-          operatingSystem: "Any",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        }}
-      />
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">{eyebrow}</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">{h1}</h1>
       <p className="muted text-lg mt-4 max-w-2xl">{intro}</p>

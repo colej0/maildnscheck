@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { DomainGrader } from "@/components/domain-grader";
-import { JsonLd } from "@/components/json-ld";
 import { FaqSection, MonitorCta, type Faq } from "@/components/seo-landing";
 
 export type VsPage = {
@@ -21,14 +20,6 @@ export const US_PRICING = "Free for 1 domain; Starter $29/mo for 10; Agency $79/
 export function VsLanding({ page }: { page: VsPage }) {
   return (
     <article className="container-dg py-14">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: page.h1,
-          url: page.path,
-        }}
-      />
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Comparison</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">{page.h1}</h1>
       <p className="muted text-lg mt-4 max-w-3xl">{page.summary}</p>
@@ -55,7 +46,7 @@ export function VsLanding({ page }: { page: VsPage }) {
         </table>
       </div>
       <p className="muted text-xs mt-3">
-        {page.competitor} details are from its public pricing page (<a href={page.sourceUrl} rel="nofollow noopener" target="_blank" className="underline">{page.sourceUrl.replace(/^https:\/\//, "")}</a>), checked December 23, 2026. {page.sourceNote} Plans change, so confirm current details with {page.competitor}. {page.competitor} is a trademark of its owner; MailDNSCheck is not affiliated with it.
+        {page.competitor} details are from its public pricing page (<a href={page.sourceUrl} rel="nofollow noopener" target="_blank" className="underline">{page.sourceUrl.replace(/^https:\/\//, "")}</a>), checked December 31, 2026. {page.sourceNote} Plans change, so confirm current details with {page.competitor}. {page.competitor} is a trademark of its owner; MailDNSCheck is not affiliated with it.
       </p>
 
       <section className="grid md:grid-cols-2 gap-4 mt-12">

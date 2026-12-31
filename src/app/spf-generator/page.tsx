@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SpfGenerator } from "@/components/spf-generator";
-import { JsonLd } from "@/components/json-ld";
-import { FaqSection, MonitorCta, RelatedLinks, Section, TOOL_LINKS, pageMetadata, type Faq } from "@/components/seo-landing";
+import { FaqSection, MonitorCta, RelatedLinks, Section, TOOL_LINKS, pageMetadata } from "@/components/seo-landing";
+import { spfGeneratorFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "SPF Record Generator with 10-Lookup Check",
@@ -9,18 +9,10 @@ export const metadata = pageMetadata(
   "/spf-generator",
 );
 
-const faqs: Faq[] = [
-  { q: "How does the lookup count work?", a: "Each include, a, mx, ptr, exists, and redirect term counts as one DNS lookup, and lookups inside included records count too. The generator resolves included records live over DNS and adds their nested lookups. ip4 and ip6 mechanisms do not count." },
-  { q: "What happens if SPF needs more than 10 lookups?", a: "Receivers return a permerror, and SPF may be treated as failed. Remove includes for services you no longer use to get back under the limit." },
-  { q: "Should I use ~all or -all?", a: "~all (softfail) marks unauthorized senders but usually still delivers them. -all (hard fail) says unauthorized senders are not permitted. Many domains use ~all while testing and -all once SPF is complete." },
-  { q: "I already have an SPF record. Can I add this one?", a: "No. A domain must have only one SPF record. Edit the existing record and merge the senders into it." },
-  { q: "Does SPF alone satisfy DMARC?", a: "No. DMARC passes if SPF or DKIM passes and the authenticated domain aligns with the From domain. Set up DKIM as well." },
-];
 
 export default function Page() {
   return (
     <article className="container-dg py-14">
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "SPF Record Generator", url: "/spf-generator", applicationCategory: "UtilitiesApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }} />
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Free SPF tool</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">SPF Record Generator with 10-Lookup Check</h1>
       <p className="muted text-lg mt-4 max-w-2xl">Select the services that send mail for your domain, add custom includes or IP addresses, choose softfail or hard fail, and copy a single SPF TXT record. The DNS lookup count updates as you go.</p>

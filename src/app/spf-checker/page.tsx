@@ -1,5 +1,6 @@
-import { Section, ToolLanding, pageMetadata, type Faq } from "@/components/seo-landing";
+import { Section, ToolLanding, pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
+import { spfCheckerFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "Free SPF Record Checker & 10-Lookup Validator",
@@ -7,13 +8,6 @@ export const metadata = pageMetadata(
   "/spf-checker",
 );
 
-const faqs: Faq[] = [
-  { q: "What does an SPF record do?", a: "SPF (Sender Policy Framework) is a DNS TXT record that lists which mail servers are allowed to send email for your domain. Receiving servers compare the sending IP against that list." },
-  { q: "Why is there a 10 DNS lookup limit?", a: "RFC 7208 limits SPF evaluation to 10 DNS-querying mechanisms (include, a, mx, ptr, exists, and redirect). Going over the limit causes a permerror, and receivers may treat SPF as failed." },
-  { q: "Can a domain have more than one SPF record?", a: "No. A domain must publish a single SPF record. Two records starting with v=spf1 cause a permerror. Merge all senders into one record instead." },
-  { q: "What is the difference between ~all and -all?", a: "~all is a softfail: unauthorized senders are marked but usually still accepted. -all is a hard fail that tells receivers unauthorized senders are not permitted." },
-  { q: "Is the SPF checker free?", a: "Yes. You can check any domain without creating an account. Monitoring a domain over time is free for one domain after signup." },
-];
 
 export default function Page() {
   return (

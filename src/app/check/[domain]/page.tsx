@@ -9,7 +9,14 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ domain: string }> }) {
   const { domain } = await params;
-  return { title: `Deliverability audit for ${decodeURIComponent(domain)}` };
+  const name = decodeURIComponent(domain);
+  // Results pages are generated for any domain, so keep them out of search indexes
+  // while leaving them usable and shareable (links on the page are still followed).
+  return {
+    title: `Deliverability audit for ${name}`,
+    description: `Live SPF, DKIM, DMARC, blacklist, and SSL deliverability results for ${name}, with copy-paste DNS fixes.`,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function CheckPage({

@@ -50,8 +50,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <form onSubmit={onSubmit} className="card p-6 grid gap-3 max-w-md">
-      <input className="input" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-      <input className="input" type="password" required minLength={8} placeholder="Password (8+ characters)" value={password} onChange={(e) => setPassword(e.target.value)} />
+      <div className="grid gap-1">
+        <label htmlFor="auth-email" className="text-sm font-medium">Email</label>
+        <input id="auth-email" name="email" className="input" type="email" required autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+      </div>
+      <div className="grid gap-1">
+        <label htmlFor="auth-password" className="text-sm font-medium">Password</label>
+        <input id="auth-password" name="password" className="input" type="password" required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="8+ characters" value={password} onChange={(e) => setPassword(e.target.value)} />
+      </div>
       <button className="btn btn-primary" disabled={busy} type="submit">{mode === "signup" ? "Create account" : "Log in"}</button>
       <button className="btn btn-ghost" disabled={busy || !email} type="button" onClick={sendMagic}>Email me a magic link</button>
       {message ? <p className="text-sm muted">{message}</p> : null}

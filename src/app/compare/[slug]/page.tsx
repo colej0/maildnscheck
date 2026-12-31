@@ -1,6 +1,7 @@
+import { COMPETITOR_PRICES_CHECKED, COMPETITOR_SOURCES } from "@/lib/competitor-sources";
+import { pageMetadata } from "@/components/seo-landing";
 import { notFound } from "next/navigation";
 import { DomainGrader } from "@/components/domain-grader";
-import { JsonLd } from "@/components/json-ld";
 import { COMPARES, getCompare } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -11,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = getCompare(slug);
   if (!page) return {};
-  return { title: page.title, description: page.description };
+  return pageMetadata(page.title, page.description, `/compare/${page.slug}`);
 }
 
 export default async function ComparePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,17 +21,6 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
   if (!page) notFound();
   return (
     <article className="container-dg py-14">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: page.faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: { "@type": "Answer", text: faq.a },
-          })),
-        }}
-      />
       <h1 className="text-4xl font-semibold">{page.title}</h1>
       <p className="muted mt-4 max-w-3xl">{page.summary}</p>
       <div className="mt-6 max-w-2xl"><DomainGrader cta="Grade a domain free" /></div>
@@ -54,6 +44,20 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           </tbody>
         </table>
       </div>
+      <p className="muted text-xs mt-3">
+        {COMPETITOR_SOURCES[page.slug] ? (
+          <>
+            {page.competitor} pricing is from its public pricing page ({" "}
+            <a href={COMPETITOR_SOURCES[page.slug]} rel="nofollow noopener" target="_blank" className="underline">
+              {COMPETITOR_SOURCES[page.slug].replace(/^https:\/\//, "")}
+            </a>
+            ), as of {COMPETITOR_PRICES_CHECKED}. Plans change, so confirm current details with {page.competitor}.
+          </>
+        ) : (
+          <>{page.competitor} pricing was not verified against a public pricing page as of {COMPETITOR_PRICES_CHECKED}; check {page.competitor}&apos;s site for current details.</>
+        )}{" "}
+        {page.competitor} is a trademark of its owner; MailDNSCheck is not affiliated with it.
+      </p>
       <div className="grid gap-3 mt-8 max-w-3xl">
         {page.faqs.map((faq) => (
           <div key={faq.q} className="card p-4">

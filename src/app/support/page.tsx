@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/components/seo-landing";
 import Link from "next/link";
 import { DMARC_RUA_EMAIL, SUPPORT_EMAIL } from "@/lib/env";
 
-export const metadata: Metadata = {
-  title: "Support & Contact",
-  description: "Get help with MailDNSCheck: contact support, set up DMARC RUA reporting, understand DNS propagation, and manage billing.",
-  alternates: { canonical: "/support" },
-};
+export const metadata: Metadata = pageMetadata("Support & Contact", "Get help with MailDNSCheck: contact support, set up DMARC RUA reporting, understand DNS propagation, and manage billing.", "/support");
 
 const linkClass = "underline underline-offset-4";
 

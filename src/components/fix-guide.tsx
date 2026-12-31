@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DomainGrader } from "@/components/domain-grader";
-import { JsonLd } from "@/components/json-ld";
-import { faqJsonLd, type Faq } from "@/components/seo-landing";
+import type { Faq } from "@/components/seo-landing";
+import { GUIDES_UPDATED_ISO, GUIDES_UPDATED_LABEL } from "@/lib/site-dates";
 
 export const CHROME_EXTENSION_URL =
   "https://chromewebstore.google.com/detail/maildnscheck-%E2%80%94-instant-sp/aoaehopgmdmmcafgepphoickaommldok";
@@ -57,24 +57,11 @@ function RecordTable({ records }: { records: FixGuideRecord[] }) {
 export function FixGuide({ guide }: { guide: FixGuideContent }) {
   return (
     <article className="container-dg py-14 max-w-4xl">
-      <JsonLd
-        data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "HowTo",
-            name: guide.title,
-            step: guide.steps.map((step, index) => ({
-              "@type": "HowToStep",
-              position: index + 1,
-              name: step.title,
-              text: step.body,
-            })),
-          },
-          faqJsonLd(guide.faqs),
-        ]}
-      />
       <p className="text-sm text-[var(--accent)] font-semibold">{guide.eyebrow}</p>
       <h1 className="text-4xl font-semibold mt-2">{guide.title}</h1>
+      <p className="muted text-sm mt-3">
+        By MailDNSCheck · <time dateTime={GUIDES_UPDATED_ISO}>Updated {GUIDES_UPDATED_LABEL}</time>
+      </p>
       <p className="muted mt-4 max-w-3xl">{guide.intro}</p>
 
       <div className="mt-6 max-w-2xl">

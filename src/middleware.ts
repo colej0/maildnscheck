@@ -22,9 +22,13 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(login);
     }
   }
-  return NextResponse.next();
+  // Expose the request path to the root layout so it can emit page-specific
+  // JSON-LD inside <head>. Always overwrite any client-supplied value.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-mdc-pathname", request.nextUrl.pathname);
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {
-  matcher: ["/app", "/app/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/).*)"],
 };

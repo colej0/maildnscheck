@@ -1,25 +1,24 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { DomainGrader } from "@/components/domain-grader";
 import { PricingTable } from "@/components/pricing-table";
-import { JsonLd } from "@/components/json-ld";
-import { appUrl, isStripeConfigured } from "@/lib/env";
+import { isStripeConfigured } from "@/lib/env";
+import { pageMetadata } from "@/components/seo-landing";
 import { readSession } from "@/lib/auth";
+
+export const metadata: Metadata = {
+  ...pageMetadata(
+    "MailDNSCheck — DMARC, SPF, DKIM & DNS Health Monitor",
+    "Free email deliverability grader plus 24/7 multi-domain DMARC, SPF, DKIM, blacklist, and SSL monitoring.",
+    "/",
+  ),
+  title: { absolute: "MailDNSCheck — DMARC, SPF, DKIM & DNS Health Monitor" },
+};
 
 export default async function HomePage() {
   const session = await readSession();
   return (
     <div>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "MailDNSCheck",
-          url: appUrl(),
-          applicationCategory: "BusinessApplication",
-          offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-          description: "Multi-domain email deliverability, DMARC, and DNS health monitor.",
-        }}
-      />
       <section className="container-dg pt-16 pb-12">
         <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Gmail, Yahoo, and Outlook now enforce authentication</p>
         <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mt-3 max-w-3xl">
@@ -68,10 +67,10 @@ export default async function HomePage() {
         </div>
         <div className="grid md:grid-cols-4 gap-3">
           {[
-            ["/tools/dmarc-checker", "DMARC checker"],
-            ["/tools/spf-checker", "SPF checker"],
-            ["/tools/dkim-checker", "DKIM checker"],
-            ["/tools/blacklist-checker", "Blacklist checker"],
+            ["/dmarc-checker", "DMARC checker"],
+            ["/spf-checker", "SPF checker"],
+            ["/dkim-checker", "DKIM checker"],
+            ["/blacklist-checker", "Blacklist checker"],
           ].map(([href, label]) => (
             <Link key={href} href={href} className="card p-4 font-medium">{label}</Link>
           ))}
@@ -80,7 +79,11 @@ export default async function HomePage() {
 
       <section className="container-dg mt-16">
         <h2 className="text-2xl font-semibold mb-2">Flat-rate monitoring</h2>
-        <p className="muted mb-8">Incumbents charge $45/mo for two domains. MailDNSCheck prices the portfolio, not the panic.</p>
+        <p className="muted mb-8">
+          MailDNSCheck prices the portfolio, not the panic: 10 domains for $29/mo on Starter. For comparison,{" "}
+          <a href="https://easydmarc.com/pricing/businesses" rel="nofollow noopener" target="_blank" className="underline underline-offset-4">EasyDMARC&apos;s pricing page</a>{" "}
+          lists DMARC Plus at $44.99/mo for 2 domains (as of December 31, 2026).
+        </p>
         <PricingTable loggedIn={Boolean(session)} stripeReady={isStripeConfigured()} />
       </section>
     </div>

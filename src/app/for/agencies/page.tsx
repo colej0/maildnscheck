@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DomainGrader } from "@/components/domain-grader";
-import { FaqSection, MonitorCta, pageMetadata, type Faq } from "@/components/seo-landing";
+import { FaqSection, MonitorCta, pageMetadata } from "@/components/seo-landing";
+import { agenciesFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "Email Deliverability & DNS Monitoring for Agencies and MSPs",
@@ -8,13 +9,6 @@ export const metadata = pageMetadata(
   "/for/agencies",
 );
 
-const faqs: Faq[] = [
-  { q: "How many client domains can I monitor?", a: "Agency covers 50 domains for $79/month ($780/year). MSP covers 200 domains for $149/month ($1,500/year). Starter covers 10 domains for $29/month, and the free plan monitors 1 domain." },
-  { q: "Can I share reports without MailDNSCheck branding?", a: "Yes. Agency and MSP include white-label shareable reports, which you can turn on in Settings." },
-  { q: "Can I try it on a client domain first?", a: "Yes. The free grader checks any domain without an account, and the free plan monitors one domain after signup." },
-  { q: "How will I know when a client changes DNS?", a: "MailDNSCheck compares each scheduled check with the previous result and records an alert when material DNS changes are detected, delivered by email and, on Starter and above, by Slack, Discord, or webhook." },
-  { q: "How do I cancel?", a: "Paid plans are billed through Stripe, and you can manage or cancel the subscription from the billing portal in Settings." },
-];
 
 const rows: Array<[string, string, string, string]> = [
   ["Monitored domains", "10", "50", "200"],
