@@ -31,7 +31,10 @@ export default async function DashboardPage() {
           <h1 className="text-3xl font-semibold">Monitored domains</h1>
           <p className="muted mt-1">{user.email} · {user.plan} plan · {domains.length}/{limit} domains</p>
         </div>
-        <Link href="/app/settings" className="btn btn-ghost">Settings</Link>
+        <div className="flex gap-2">
+          {user.plan === "FREE" ? <Link href="/pricing" className="btn btn-primary">Upgrade</Link> : null}
+          <Link href="/app/settings" className="btn btn-ghost">Settings</Link>
+        </div>
       </div>
       <AddDomainForm remaining={Math.max(0, limit - domains.length)} />
       <div className="card overflow-x-auto">

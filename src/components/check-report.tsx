@@ -59,9 +59,12 @@ export function CheckReport({
             <div className="font-semibold">Monitor {result.domain} 24/7 — Free</div>
             <p className="muted text-sm">Daily DNS drift, blacklist, and SSL alerts. One domain on the free plan.</p>
           </div>
-          <Link href={monitorHref ?? `/signup?domain=${encodeURIComponent(result.domain)}`} className="btn btn-primary">
-            Monitor {result.domain} 24/7 — Free
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <Link href={monitorHref ?? `/signup?domain=${encodeURIComponent(result.domain)}`} className="btn btn-primary">
+              Monitor {result.domain} 24/7 — Free
+            </Link>
+            <Link href="/pricing" className="btn btn-ghost">See paid plans</Link>
+          </div>
         </div>
       ) : null}
 

@@ -35,7 +35,7 @@ export function PricingTable({ loggedIn = false, stripeReady = false }: { logged
                   <button className="btn btn-primary w-full" type="submit">Upgrade</button>
                 </form>
               ) : (
-                <Link href={loggedIn ? "/app/settings" : `/signup?plan=${plan.id.toLowerCase()}`} className="btn btn-primary mt-5">
+                <Link href={loggedIn ? "/app/settings" : `/signup?plan=${plan.id.toLowerCase()}&next=${encodeURIComponent(`/checkout/start?plan=${plan.id.toLowerCase()}&interval=${annual ? "year" : "month"}`)}`} className="btn btn-primary mt-5">
                   {stripeReady ? "Choose plan" : "Join waitlist"}
                 </Link>
               )}

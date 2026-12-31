@@ -26,7 +26,13 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       setMessage(data.error || "Request failed");
       return;
     }
-    window.location.assign(safeInternalPath(params.get("next")));
+    const next = params.get("next");
+    const plan = (params.get("plan") || "").toLowerCase();
+    const paidPlan = plan === "starter" || plan === "agency" || plan === "msp";
+    // Paid-plan buttons link here with ?plan=. If next is missing, continue to checkout
+    // instead of dropping the buyer on the free dashboard.
+    const fallback = paidPlan ? `/checkout/start?plan=${plan}` : undefined;
+    window.location.assign(safeInternalPath(next, fallback));
   }
 
   async function sendMagic() {
