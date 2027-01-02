@@ -1,12 +1,24 @@
-/** Date the setup guides were last reviewed/updated. Guide pages, schema, and sitemap share it. */
+/** Default guide date. Guide pages, schema, and sitemap share these dates. */
 export const GUIDES_UPDATED_ISO = "2026-12-31";
-export const GUIDES_UPDATED_LABEL = new Intl.DateTimeFormat("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-}).format(new Date(GUIDES_UPDATED_ISO + "T00:00:00Z"));
+
+/** Per-guide content update dates. Unchanged guides retain the default date. */
+const GUIDE_DATES: Record<string, string> = {
+  "/guides/dmarc-quarantine-to-reject": "2027-01-02",
+  "/guides/google-workspace-dmarc": "2027-01-02",
+  "/guides/microsoft-365-dmarc": "2027-01-02",
+};
+
+export function guideDateLabel(date: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date + "T00:00:00Z"));
+}
+
+export const GUIDES_UPDATED_LABEL = guideDateLabel(GUIDES_UPDATED_ISO);
 
 export function guideUpdated(path: string): string | undefined {
-  return path.startsWith("/guides/") ? GUIDES_UPDATED_ISO : undefined;
+  return path.startsWith("/guides/") ? GUIDE_DATES[path] ?? GUIDES_UPDATED_ISO : undefined;
 }

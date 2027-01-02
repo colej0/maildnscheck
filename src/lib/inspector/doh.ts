@@ -44,6 +44,28 @@ async function query(name: string, type: keyof typeof TYPE): Promise<DohAnswer[]
   return [];
 }
 
+export async function dohDomainExists(name: string): Promise<boolean | null> {
+  for (const endpoint of DOH_ENDPOINTS) {
+    try {
+      const url = endpoint + "?name=" + encodeURIComponent(name) + "&type=A";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2500);
+      try {
+        const response = await fetch(url, { headers: { accept: "application/dns-json" }, signal: controller.signal });
+        if (!response.ok) continue;
+        const json = (await response.json()) as DohResponse;
+        if (json.Status === 0) return true;
+        if (json.Status === 3) return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      continue;
+    }
+  }
+  return null;
+}
+
 export async function dohTxt(name: string): Promise<string[]> {
   return (await query(name, "TXT")).map((answer) => unquoteTxt(answer.data));
 }

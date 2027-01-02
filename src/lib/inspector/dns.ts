@@ -1,5 +1,5 @@
 import { promises as dns } from "node:dns";
-import { doh4, doh6, dohCaa, dohMx, dohNs, dohTxt, looksIntercepted } from "./doh";
+import { doh4, doh6, dohCaa, dohMx, dohNs, dohTxt, dohDomainExists, looksIntercepted } from "./doh";
 import type { DnsResolver } from "./types";
 
 const DEFAULT_TIMEOUT_MS = 2000;
@@ -66,6 +66,18 @@ export function createNodeResolver(timeoutMs = DEFAULT_TIMEOUT_MS): DnsResolver 
       const records = await safe(() => dns.resolveNs(name), [], timeoutMs);
       return records.length ? records : dohNs(name);
     },
+    async domainExists(name) {
+      try {
+        const addresses = await withTimeout(dns.resolve4(name), timeoutMs);
+        if (addresses.length && !looksIntercepted(addresses)) return true;
+        return dohDomainExists(name);
+      } catch (error) {
+        const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+        if (code === "ENODATA") return true;
+        // Use DNS response codes to distinguish NXDOMAIN from transient errors.
+        return dohDomainExists(name);
+      }
+    },
     async resolveCaa(name) {
       const records = await safe(() => dns.resolveCaa(name), [], timeoutMs);
       return records.length ? records : dohCaa(name);
@@ -79,6 +91,7 @@ export function createMemoryResolver(data: {
   a?: Record<string, string[]>;
   aaaa?: Record<string, string[]>;
   ns?: Record<string, string[]>;
+  nonexistent?: string[];
 }): DnsResolver {
   const lookup = <T>(table: Record<string, T> | undefined, name: string, fallback: T): T => {
     if (!table) return fallback;
@@ -99,6 +112,13 @@ export function createMemoryResolver(data: {
     },
     async resolveNs(name) {
       return lookup(data.ns, name, []);
+    },
+    async domainExists(name) {
+      const normalized = name.toLowerCase();
+      return !(data.nonexistent ?? []).some((missing) => {
+        const value = missing.toLowerCase();
+        return normalized === value || normalized.endsWith("." + value);
+      });
     },
     async resolveCaa() {
       return [];

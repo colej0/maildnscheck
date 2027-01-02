@@ -1,4 +1,102 @@
-import type { DnsFix, InspectionResult } from "./types";
+import type { DmarcResult, DnsFix, InspectionResult } from "./types";
+import { isDmarcRecord } from "./normalize";
+
+import { isDmarcReportingUri } from "./dmarc";
+
+const VALID_POLICIES = ["none", "quarantine", "reject"];
+
+function tagName(part: string): string {
+  const eq = part.indexOf("=");
+  return eq === -1 ? "" : part.slice(0, eq).trim().toLowerCase();
+}
+
+function tagValue(part: string): string {
+  return part.slice(part.indexOf("=") + 1).trim();
+}
+
+function repairDmarcRecord(record: string, rua: string, dmarc: DmarcResult): string {
+  const parts = record.split(";");
+  const indexOf = (name: string) => {
+    let found = -1;
+    parts.forEach((part, index) => {
+      if (tagName(part) === name) found = index;
+    });
+    return found;
+  };
+  const get = (name: string): string | undefined => {
+    const index = indexOf(name);
+    return index === -1 ? undefined : tagValue(parts[index]);
+  };
+  const set = (name: string, value: string) => {
+    const index = indexOf(name);
+    if (index !== -1) {
+      const original = parts[index];
+      const leading = original.match(/^\s*/)?.[0] ?? "";
+      const trailing = original.match(/\s*$/)?.[0] ?? "";
+      const eq = original.indexOf("=");
+      parts[index] = original.slice(0, eq + 1) + value + (original.trim() ? trailing : "");
+      if (!original.trim()) parts[index] = leading + name + "=" + value;
+      return;
+    }
+    let position = parts.length;
+    if (parts[parts.length - 1].trim() === "") position--;
+    parts.splice(position, 0, (position === 0 ? "" : " ") + name + "=" + value);
+  };
+  const remove = (name: string) => {
+    const index = indexOf(name);
+    if (index !== -1) parts.splice(index, 1);
+  };
+
+  // Correct the version while preserving the remaining published settings.
+  const versionIndex = indexOf("v");
+  if (!isDmarcRecord(record)) {
+    if (versionIndex !== -1) parts.splice(versionIndex, 1);
+    if (parts.length > 0) parts[0] = " " + parts[0].trimStart();
+    parts.unshift("v=DMARC1");
+  }
+
+  for (let i = parts.length - 1; i >= 0; i--) {
+    if (parts[i].trim() && !parts[i].includes("=")) parts.splice(i, 1);
+  }
+
+  const p = get("p");
+  const valid = (value: string | undefined) => value !== undefined && VALID_POLICIES.includes(value.toLowerCase());
+  if (!valid(p)) {
+    if (p === undefined) {
+      parts.splice(1, 0, " p=quarantine");
+    } else {
+      set("p", "quarantine");
+    }
+  }
+
+  const effectiveTag = dmarc.inherited ? (dmarc.effectivePolicyTag ?? "p") : "p";
+  const policyToStrengthen = dmarc.processing === "fallback" ? "p" : effectiveTag;
+  if (policyToStrengthen === "p") {
+    if (get("p")?.toLowerCase() === "none") set("p", "quarantine");
+  } else if (get(policyToStrengthen)?.toLowerCase() === "none") {
+    set(policyToStrengthen, "quarantine");
+  }
+
+  // Invalid subdomain policies fall back to the policy that applies without them.
+  if (get("sp") !== undefined && !valid(get("sp"))) remove("sp");
+  if (get("np") !== undefined && !valid(get("np"))) {
+    // Removing an invalid np would let sp or p apply, preserving other settings.
+    remove("np");
+  }
+  if (get("psd") !== undefined && !["y", "n", "u"].includes((get("psd") ?? "").toLowerCase())) remove("psd");
+  if (get("t") !== undefined && !["y", "n"].includes((get("t") ?? "").toLowerCase())) remove("t");
+  for (const name of ["adkim", "aspf"]) {
+    const value = get(name);
+    if (value && value !== "s" && value !== "r") remove(name);
+  }
+
+  const existingRua = get("rua");
+  if (!existingRua || !existingRua.split(",").some((uri) => isDmarcReportingUri(uri))) {
+    set("rua", "mailto:" + rua);
+  }
+
+  return parts.join(";").trim();
+}
 
 const PROVIDER_SPF: Record<string, string> = {
   google: "v=spf1 include:_spf.google.com ~all",
@@ -39,15 +137,24 @@ export function generateFixes(
     });
   }
 
-  if (!dmarc.present || dmarc.policy === "none" || dmarc.rua.length === 0 || !dmarc.valid) {
-    const policy = !dmarc.present || dmarc.policy === "none" ? "quarantine" : dmarc.policy ?? "quarantine";
+  const appliedPolicy = dmarc.effectivePolicy !== undefined ? dmarc.effectivePolicy : dmarc.policy;
+  if (!dmarc.present || appliedPolicy === "none" || dmarc.rua.length === 0 || !dmarc.valid) {
+    const inherited = Boolean(dmarc.present && dmarc.inherited && dmarc.inheritance);
+    const source = dmarc.present ? dmarc.record : dmarc.discovery?.ignoredRecord;
+    const host = inherited && dmarc.inheritance ? dmarc.inheritance.recordName : "_dmarc." + domain;
+    const value = source
+      ? repairDmarcRecord(source, rua, dmarc)
+      : "v=DMARC1; p=quarantine; rua=mailto:" + rua;
+
     fixes.push({
       id: "dmarc",
       title: dmarc.present ? "Strengthen DMARC and enable reporting" : "Publish a DMARC record",
-      host: `_dmarc.${domain}`,
+      host,
       type: "TXT",
-      value: `v=DMARC1; p=${policy}; rua=mailto:${rua}; ruf=mailto:${rua}; adkim=r; aspf=r; fo=1`,
-      note: "Start with p=none only if you still need a monitoring window. Google and Yahoo expect a published DMARC record; enforcement is p=quarantine or p=reject.",
+      value,
+      note: inherited && dmarc.inheritance
+        ? "This domain inherits DMARC from " + dmarc.inheritance.domain + ". Edit that parent record, which also applies to other domains inheriting it, or publish a separate DMARC record for this domain."
+        : "Start with p=none only if you still need a monitoring window. Google and Yahoo expect a published DMARC record; enforcement is p=quarantine or p=reject.",
     });
   }
 

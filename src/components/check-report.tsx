@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { rebrandStoredCopy } from "@/lib/brand";
-import type { InspectionResult, Severity } from "@/lib/inspector";
+import type { DmarcResult, InspectionResult, Severity } from "@/lib/inspector";
 import { CopyButton } from "./copy-button";
 import { ScoreRing } from "./score-ring";
 
@@ -69,7 +69,7 @@ export function CheckReport({
       ) : null}
 
       <section className="grid md:grid-cols-4 gap-3">
-        <Stat label="DMARC" value={result.dmarc.policy ? `p=${result.dmarc.policy}` : "Missing"} />
+        <Stat label="DMARC" value={dmarcSummary(result.dmarc)} />
         <Stat label="SPF lookups" value={`${result.spf.lookupCount}/10`} />
         <Stat label="DKIM" value={result.dkim.found ? result.dkim.selectors.map((s) => s.selector).join(", ") : "Not found"} />
         <Stat label="Blacklist" value={result.dnsbl.listed ? "Listed" : "Clear"} />
@@ -115,7 +115,12 @@ export function CheckReport({
 
       <section className="grid md:grid-cols-2 gap-4">
         <RecordCard title="SPF" value={result.spf.record ?? "No SPF record"} />
-        <RecordCard title="DMARC" value={result.dmarc.record ?? "No DMARC record"} />
+        <RecordCard title="DMARC" value={[
+          result.dmarc.inheritance?.description,
+          result.dmarc.record ?? "No DMARC record",
+          result.dmarc.present ? result.dmarc.processingDetail : null,
+          ...(result.dmarc.discovery?.warnings ?? []),
+        ].filter(Boolean).join("\n")} />
         <RecordCard title="MX" value={result.mx.hosts.map((h) => `${h.priority} ${h.exchange}`).join("\n") || "No MX records"} />
         <RecordCard
           title="TLS"
@@ -132,6 +137,16 @@ export function CheckReport({
       ) : null}
     </div>
   );
+}
+
+function dmarcSummary(dmarc: DmarcResult): string {
+  if (dmarc.present && dmarc.processing === "none") return "No DMARC processing";
+  const policy = dmarc.effectivePolicy !== undefined ? dmarc.effectivePolicy : dmarc.policy;
+  if (!policy) return dmarc.present ? "Invalid" : "Missing";
+  const value = (dmarc.effectivePolicyTag ?? "p") + "=" + policy;
+  if (dmarc.inherited) return value + " (inherited)";
+  if (dmarc.processing === "fallback") return value + " (fallback)";
+  return value;
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

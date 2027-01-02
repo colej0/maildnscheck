@@ -11,7 +11,14 @@ describe("site audit regressions", () => {
   it("uses the guide display date for every guide in the sitemap", () => {
     const guides = entries.filter((entry) => new URL(entry.url).pathname.startsWith("/guides/"));
     expect(guides.length).toBeGreaterThan(0);
-    for (const guide of guides) expect(guide.lastModified).toBe(GUIDES_UPDATED_ISO);
+    const changedToday = [
+      "/guides/dmarc-quarantine-to-reject",
+      "/guides/google-workspace-dmarc",
+      "/guides/microsoft-365-dmarc",
+    ];
+    for (const guide of guides) {
+      expect(guide.lastModified).toBe(changedToday.includes(new URL(guide.url).pathname) ? "2027-01-02" : GUIDES_UPDATED_ISO);
+    }
     expect(GUIDES_UPDATED_LABEL).toBe(
       new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
         .format(new Date(GUIDES_UPDATED_ISO + "T00:00:00Z")),

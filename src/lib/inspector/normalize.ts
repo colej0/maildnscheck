@@ -20,5 +20,5 @@ export function isSpfRecord(txt: string): boolean {
 }
 
 export function isDmarcRecord(txt: string): boolean {
-  return /^v=dmarc1(\s*;|\s*$)/i.test(txt.trim());
+  return /^[vV][ \t]*=[ \t]*DMARC1[ \t]*(;[\s\S]*)?$/.test(txt.trim());
 }

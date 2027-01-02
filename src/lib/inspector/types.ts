@@ -15,6 +15,7 @@ export type DnsResolver = {
   resolve6(name: string): Promise<string[]>;
   resolveNs(name: string): Promise<string[]>;
   resolveCaa(name: string): Promise<Array<{ critical: number; issue?: string; issuewild?: string; iodef?: string }>>;
+  domainExists?(name: string): Promise<boolean | null>;
 };
 
 export type SpfMechanism = {
@@ -51,6 +52,23 @@ export type DmarcResult = {
   psd?: "y" | "n" | "u" | null;
   testMode?: "y" | "n" | null;
   warnings?: string[];
+  effectivePolicy?: "none" | "quarantine" | "reject" | null;
+  effectivePolicyTag?: "p" | "sp" | "np" | null;
+  processing?: "normal" | "fallback" | "none";
+  processingDetail?: string | null;
+  inherited?: boolean;
+  inheritance?: {
+    domain: string;
+    recordName: string;
+    publishedPolicy: "none" | "quarantine" | "reject" | null;
+    description: string;
+  } | null;
+  discovery?: {
+    queries: string[];
+    maxQueries: number;
+    warnings: string[];
+    ignoredRecord?: string;
+  };
   pct: number | null;
   rua: string[];
   ruf: string[];

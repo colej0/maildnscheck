@@ -103,25 +103,64 @@ export function collectIssues(result: Omit<InspectionResult, "score" | "grade" |
       id: "dmarc-missing",
       severity: "critical",
       title: "DMARC record is missing",
-      detail: "Google, Yahoo, and Microsoft require a DMARC policy for bulk senders. Without it, spoofed mail is easier and inbox placement suffers.",
+      detail: [...(dmarc.discovery?.warnings ?? []), "Google, Yahoo, and Microsoft require a DMARC policy for bulk senders. Without it, spoofed mail is easier and inbox placement suffers."].join(" "),
       fix: `Publish _dmarc.${domain} with at least p=none and a rua reporting address, then move to quarantine or reject.`,
     });
   } else {
-    if (!dmarc.valid) {
+
+    if (dmarc.inherited && dmarc.inheritance) {
       issues.push({
-        id: "dmarc-invalid",
-        severity: "high",
-        title: "DMARC record is invalid",
-        detail: dmarc.errors.join(" "),
+        id: "dmarc-inherited",
+        severity: "info",
+        title: dmarc.inheritance.description,
+        detail: domain + " has no DMARC record of its own. " + (dmarc.effectivePolicy
+          ? "The applicable policy is " + (dmarc.effectivePolicyTag ?? "p") + "=" + dmarc.effectivePolicy + (dmarc.processing === "fallback" ? " (fallback)." : ".")
+          : "Receivers apply no DMARC processing."),
       });
     }
-    if (dmarc.policy === "none") {
+    for (const [index, warning] of (dmarc.discovery?.warnings ?? []).entries()) {
+      issues.push({
+        id: "dmarc-discovery-" + index,
+        severity: warning.startsWith("Multiple ") || warning.startsWith("Ignored ") ? "medium" : "low",
+        title: "DMARC discovery warning",
+        detail: warning,
+      });
+    }
+    if (dmarc.processing === "none") {
+      issues.push({
+        id: "dmarc-no-processing",
+        severity: "critical",
+        title: "No DMARC processing is applied",
+        detail: [...dmarc.errors, dmarc.processingDetail ?? ""].filter(Boolean).join(" "),
+        fix: "Publish a single DMARC record with a valid p= policy and correct or remove any invalid sp= or np= tags.",
+      });
+    } else {
+      if (!dmarc.valid) {
+        issues.push({
+          id: "dmarc-invalid",
+          severity: "high",
+          title: "DMARC record is invalid",
+          detail: dmarc.errors.join(" "),
+        });
+      }
+      if (dmarc.processing === "fallback") {
+        issues.push({
+          id: "dmarc-policy-fallback",
+          severity: "info",
+          title: "DMARC falls back to p=none",
+          detail: dmarc.processingDetail ?? "",
+        });
+      }
+    }
+    const appliedPolicy = dmarc.effectivePolicy !== undefined ? dmarc.effectivePolicy : dmarc.policy;
+    if (appliedPolicy === "none") {
+      const appliedTag = dmarc.effectivePolicyTag ?? "p";
       issues.push({
         id: "dmarc-none",
         severity: "high",
-        title: "DMARC policy is p=none",
-        detail: "p=none only monitors. Attackers can still spoof this domain into inboxes.",
-        fix: "After reviewing aggregate reports, raise the policy to p=quarantine and then p=reject.",
+        title: "DMARC policy is " + appliedTag + "=none",
+        detail: "This policy only monitors. Attackers can still spoof this domain into inboxes.",
+        fix: "After reviewing aggregate reports, move to quarantine and then, if appropriate, reject.",
       });
     }
     const deprecated = ["pct", "rf", "ri"].filter((tag) => dmarc.tags?.[tag] !== undefined);

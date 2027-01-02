@@ -10,7 +10,7 @@ export const spfCheckerFaqs: Faq[] = [
 
 export const dmarcCheckerFaqs: Faq[] = [
   { q: "Where is a DMARC record published?", a: "DMARC is published as a TXT record at _dmarc.yourdomain.com and starts with v=DMARC1." },
-  { q: "What do p=none, p=quarantine, and p=reject mean?", a: "p=none only collects reports. p=quarantine asks receivers to send failing mail to spam. p=reject asks receivers to reject failing mail." },
+  { q: "What do p=none, p=quarantine, and p=reject mean?", a: "p=none asks receivers not to take any specific action on failing mail. Aggregate reports are sent only to the addresses listed in rua; without rua, receivers do not send aggregate reports, regardless of the policy. p=quarantine asks receivers to send failing mail to spam. p=reject asks receivers to reject failing mail." },
   { q: "What is DMARC alignment?", a: "DMARC passes when SPF or DKIM passes and the domain it authenticates matches the domain in the From address. adkim and aspf set whether that match must be exact (strict) or can be a subdomain (relaxed)." },
   { q: "Why am I not receiving DMARC reports?", a: "Reports only go to addresses in the rua tag. If rua points to another organization's domain, that domain must publish a record authorizing your domain to send reports there." },
   { q: "Is the DMARC checker free?", a: "Yes. You can check any domain without an account." },

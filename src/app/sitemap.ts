@@ -22,7 +22,7 @@ const STATIC_PATHS: Array<[path: string, lastModified: string, priority: number]
   ["/guides/fix-spf-permerror", guideUpdated("/guides/fix-spf-permerror")!, 0.7],
   ["/guides/dmarc-quarantine-to-reject", guideUpdated("/guides/dmarc-quarantine-to-reject")!, 0.7],
   ["/spf-checker", "2026-12-31", 0.8],
-  ["/dmarc-checker", "2026-12-31", 0.8],
+  ["/dmarc-checker", "2027-01-02", 0.8],
   ["/dkim-checker", "2026-12-31", 0.8],
   ["/blacklist-checker", "2026-12-31", 0.8],
   ["/spf-generator", "2026-12-23", 0.8],

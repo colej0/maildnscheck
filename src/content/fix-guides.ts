@@ -10,7 +10,7 @@ export const googleWorkspaceGuide: FixGuideContent = {
   records: [
     { label: "SPF", host: "@ (yourdomain.com)", type: "TXT", value: "v=spf1 include:_spf.google.com ~all", note: "Merge with other senders into this single record. Never publish a second v=spf1 record." },
     { label: "DKIM", host: "google._domainkey", type: "TXT", value: "v=DKIM1; k=rsa; p=MIIBIjANBgkq... (generated in Admin console)", note: "Copy the exact value Google generates. The default selector is google." },
-    { label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; fo=1", note: "Start at p=none to collect reports, then move to quarantine and reject." },
+    { label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com", note: "Start at p=none to collect reports, then move to quarantine and reject." },
     { label: "MX (receiving)", host: "@", type: "MX", value: "1 smtp.google.com", note: "Google's current single MX record for new setups. Older setups use the five ASPMX records." },
   ],
   steps: [
@@ -18,7 +18,7 @@ export const googleWorkspaceGuide: FixGuideContent = {
     { title: "Generate a DKIM key in the Google Admin console", body: "Sign in to admin.google.com as a super admin. Go to Menu, Apps, Google Workspace, Gmail, Authenticate email. Select your domain, click Generate new record, choose a 2048-bit key length, and keep the prefix selector google unless it is already in use." },
     { title: "Publish the DKIM TXT record", body: "Create a TXT record with host google._domainkey and paste the full TXT value Google shows (it starts with v=DKIM1; k=rsa; p=). If your DNS host limits TXT strings to 255 characters, split the value into quoted chunks as your provider instructs." },
     { title: "Start DKIM authentication", body: "Wait for DNS to propagate (often minutes, sometimes up to 48 hours), then return to Authenticate email and click Start authentication. The status should change to authenticating email with DKIM." },
-    { title: "Add a DMARC record at p=none", body: "Create a TXT record at _dmarc with the value below, using a mailbox or reporting address you control for rua. This turns on reporting without affecting delivery.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; fo=1" }] },
+    { title: "Add a DMARC record at p=none", body: "Create a TXT record at _dmarc with the value below, using a mailbox or reporting address you control for rua. This turns on reporting without affecting delivery.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" }] },
     { title: "Verify with the live grader", body: "Run the grader at the top of this page. Confirm SPF is valid with 10 or fewer lookups, DKIM shows the google selector with a public key, and DMARC is present. Send a test message to a Gmail address and check Show original: SPF, DKIM, and DMARC should all say PASS." },
     { title: "Enforce DMARC", body: "After a few weeks of clean reports showing your legitimate mail passing, move to p=quarantine and then p=reject so spoofed mail is blocked." },
   ],
@@ -54,7 +54,7 @@ export const microsoft365Guide: FixGuideContent = {
     { label: "SPF", host: "@ (yourdomain.com)", type: "TXT", value: "v=spf1 include:spf.protection.outlook.com -all", note: "Merge with other senders. Keep exactly one SPF record." },
     { label: "DKIM selector 1", host: "selector1._domainkey", type: "CNAME", value: "selector1-yourdomain-com._domainkey.<tenant>.<partition>.onmicrosoft.com", note: "Copy the exact target from the Defender portal. Dots in your domain become hyphens." },
     { label: "DKIM selector 2", host: "selector2._domainkey", type: "CNAME", value: "selector2-yourdomain-com._domainkey.<tenant>.<partition>.onmicrosoft.com", note: "Second key used for rotation." },
-    { label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; fo=1" },
+    { label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" },
     { label: "MX (receiving)", host: "@", type: "MX", value: "0 yourdomain-com.mail.protection.outlook.com", note: "Copy the exact MX value from the Microsoft 365 admin center." },
   ],
   steps: [
@@ -62,7 +62,7 @@ export const microsoft365Guide: FixGuideContent = {
     { title: "Find your DKIM CNAME values", body: "Open the Microsoft Defender portal (security.microsoft.com), go to Email & collaboration, Policies & rules, Threat policies, Email authentication settings, DKIM. Select your custom domain. If DKIM is not enabled, the portal shows the two CNAME records to publish." },
     { title: "Publish both DKIM CNAMEs", body: "Create CNAME records at selector1._domainkey and selector2._domainkey pointing to the targets Microsoft shows. Some DNS hosts append your domain automatically, so enter only selector1._domainkey as the host." },
     { title: "Enable DKIM signing", body: "Return to the DKIM page and switch Sign messages for this domain with DKIM signatures to Enabled. If you see a CNAME error, DNS has not propagated yet; wait and try again." },
-    { title: "Publish DMARC at p=none", body: "Create a TXT record at _dmarc with the value below. Microsoft 365 mail aligns DKIM with your custom domain once DKIM signing is on, so DMARC can pass on DKIM even when mail is forwarded.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; fo=1" }] },
+    { title: "Publish DMARC at p=none", body: "Create a TXT record at _dmarc with the value below. Microsoft 365 mail aligns DKIM with your custom domain once DKIM signing is on, so DMARC can pass on DKIM even when mail is forwarded.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" }] },
     { title: "Verify", body: "Run the live grader above and check selector1 and selector2. Send a test to Outlook.com or Gmail and confirm the headers show dkim=pass with header.d equal to your domain and dmarc=pass." },
     { title: "Move to enforcement", body: "Once reports show legitimate sources passing, change p=none to p=quarantine, then p=reject." },
   ],
@@ -171,13 +171,13 @@ export const dmarcQuarantineGuide: FixGuideContent = {
     "A DMARC record at p=none only monitors. Enforcement (quarantine or reject) is what stops spoofed mail using your domain, and mailbox providers increasingly expect it. This guide walks through moving to enforcement without blocking your own legitimate mail.",
   recordsHeading: "DMARC policy progression",
   records: [
-    { label: "1. Monitor", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com; fo=1" },
-    { label: "2. Test quarantine", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=quarantine; t=y; rua=mailto:dmarc-reports@yourdomain.com; fo=1" },
-    { label: "3. Full quarantine", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@yourdomain.com; fo=1" },
-    { label: "4. Reject", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=reject; rua=mailto:dmarc-reports@yourdomain.com; fo=1" },
+    { label: "1. Monitor", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" },
+    { label: "2. Test quarantine", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=quarantine; t=y; rua=mailto:dmarc-reports@yourdomain.com" },
+    { label: "3. Full quarantine", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@yourdomain.com" },
+    { label: "4. Reject", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=reject; rua=mailto:dmarc-reports@yourdomain.com" },
   ],
   steps: [
-    { title: "Start at p=none with reporting", body: "If you have no DMARC record, publish the monitor record above. Make sure aggregate reports (rua) go to a mailbox or service you actually read." },
+    { title: "Start at p=none with reporting", body: "If you have no DMARC record, publish the monitor record above. Make sure aggregate reports (rua) go to a mailbox or service you actually read. These examples omit fo because receivers ignore it unless ruf is also present, and aggregate reports requested by rua are enough to decide when to enforce DMARC." },
     { title: "Inventory every legitimate sender", body: "Use two to four weeks of aggregate reports to list every source sending as your domain: mailbox provider, marketing platform, CRM, billing, helpdesk, and website forms." },
     { title: "Fix alignment for each sender", body: "Each legitimate source must pass SPF or DKIM with a domain that aligns with your From domain. Turn on custom DKIM for third-party senders, and fix SPF PermErrors." },
     { title: "Move to quarantine gradually", body: "Change p=none to p=quarantine. Optionally start with t=y, which asks receivers under RFC 9989 to test the policy without applying full quarantine, then remove t=y. Watch reports and support tickets for legitimate mail being filtered." },
@@ -185,6 +185,10 @@ export const dmarcQuarantineGuide: FixGuideContent = {
     { title: "Handle subdomains", body: "Use sp= to set a policy for subdomains, np= for non-existent subdomains, or publish DMARC on subdomains that send mail. Park unused domains at p=reject." },
     { title: "Keep monitoring", body: "New vendors and DNS edits can break alignment later. Monitor DMARC continuously and review reports after any change to your sending stack." },
   ],
+  caution: {
+    title: "Before using p=reject on a domain whose users post to mailing lists",
+    body: "RFC 9989 section 7.4 recommends that domains hosting users who may post to Internet mailing lists should not publish p=reject. Mailing lists can modify messages or relay them, causing DMARC to fail and legitimate messages to be rejected; some lists then unsubscribe recipients when their messages bounce. If you still want to publish p=reject, first publish p=none for at least a month, then p=quarantine for at least another month, and compare the aggregate reports to see the effect on your users. Sign your messages with DKIM and do not rely on SPF alone. Tell your users that their participation in mailing lists may be affected, or prohibit posting to those lists from this domain. Otherwise, stay at p=quarantine.",
+  },
   tips: [
     "Jumping straight to p=reject before reviewing reports.",
     "Forgetting third-party senders that use your domain in the From address.",
@@ -192,7 +196,7 @@ export const dmarcQuarantineGuide: FixGuideContent = {
     "Setting rua to an address nobody monitors.",
   ],
   faqs: [
-    { q: "What is the difference between p=none, p=quarantine, and p=reject?", a: "p=none only reports. p=quarantine asks receivers to treat failing mail as suspicious, usually sending it to spam. p=reject asks receivers to refuse failing mail." },
+    { q: "What is the difference between p=none, p=quarantine, and p=reject?", a: "p=none asks receivers not to take any specific action on failing mail. Receivers send aggregate reports only if the record includes rua, at any policy level. p=quarantine asks receivers to treat failing mail as suspicious, usually sending it to spam. p=reject asks receivers to refuse failing mail." },
     { q: "How long should I stay at p=none?", a: "Long enough to collect reports covering all your sending sources, often two to four weeks, and until legitimate sources pass aligned SPF or DKIM." },
     { q: "What does pct do in DMARC?", a: "pct was used under RFC 7489 to apply quarantine or reject to a percentage of failing messages. RFC 9989 (May 2026) removed it. Existing records with pct are still accepted, but the tag is deprecated; use t=y to test a policy." },
     { q: "Will p=reject block forwarded email?", a: "Forwarding often breaks SPF, but aligned DKIM survives most forwarding, which is why DKIM alignment matters before enforcing." },

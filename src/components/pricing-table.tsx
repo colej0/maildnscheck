@@ -36,7 +36,7 @@ export function PricingTable({ loggedIn = false, stripeReady = false }: { logged
                 </form>
               ) : (
                 <Link prefetch={false} href={loggedIn ? "/app/settings" : `/signup?plan=${plan.id.toLowerCase()}&next=${encodeURIComponent(`/checkout/start?plan=${plan.id.toLowerCase()}&interval=${annual ? "year" : "month"}`)}`} className="btn btn-primary mt-5">
-                  {stripeReady ? "Choose plan" : "Join waitlist"}
+                  {stripeReady ? "Start " + plan.name : "Join waitlist"}
                 </Link>
               )}
             </div>

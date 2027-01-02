@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { DomainGrader } from "@/components/domain-grader";
 import type { Faq } from "@/components/seo-landing";
-import { GUIDES_UPDATED_ISO, GUIDES_UPDATED_LABEL } from "@/lib/site-dates";
+import { GUIDES_UPDATED_ISO, guideDateLabel, guideUpdated } from "@/lib/site-dates";
 
 export const CHROME_EXTENSION_URL =
   "https://chromewebstore.google.com/detail/maildnscheck-%E2%80%94-instant-sp/aoaehopgmdmmcafgepphoickaommldok";
@@ -20,6 +20,7 @@ export type FixGuideContent = {
   records?: FixGuideRecord[];
   steps: FixGuideStep[];
   tips?: string[];
+  caution?: { title: string; body: string };
   faqs: Faq[];
   related: Array<[string, string]>;
 };
@@ -60,7 +61,7 @@ export function FixGuide({ guide }: { guide: FixGuideContent }) {
       <p className="text-sm text-[var(--accent)] font-semibold">{guide.eyebrow}</p>
       <h1 className="text-4xl font-semibold mt-2">{guide.title}</h1>
       <p className="muted text-sm mt-3">
-        By MailDNSCheck · <time dateTime={GUIDES_UPDATED_ISO}>Updated {GUIDES_UPDATED_LABEL}</time>
+        By MailDNSCheck · <time dateTime={guideUpdated(guide.path) ?? GUIDES_UPDATED_ISO}>Updated {guideDateLabel(guideUpdated(guide.path) ?? GUIDES_UPDATED_ISO)}</time>
       </p>
       <p className="muted mt-4 max-w-3xl">{guide.intro}</p>
 
@@ -73,6 +74,15 @@ export function FixGuide({ guide }: { guide: FixGuideContent }) {
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">{guide.recordsHeading ?? "Copy-paste DNS records"}</h2>
           <RecordTable records={guide.records} label={guide.recordsHeading ?? "Copy-paste DNS records"} />
+        </section>
+      ) : null}
+
+      {guide.caution ? (
+        <section className="card p-6 mt-10">
+          <h2 className="text-2xl font-semibold">{guide.caution.title}</h2>
+          <p className="muted mt-3">{guide.caution.body}{" "}
+            <a className="underline" href="https://www.rfc-editor.org/rfc/rfc9989.html#section-7.4">Read RFC 9989 section 7.4</a>.
+          </p>
         </section>
       ) : null}
 
