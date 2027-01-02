@@ -6,6 +6,7 @@ const GUIDE_DATES: Record<string, string> = {
   "/guides/dmarc-quarantine-to-reject": "2027-01-02",
   "/guides/google-workspace-dmarc": "2027-01-02",
   "/guides/microsoft-365-dmarc": "2027-01-02",
+  "/guides/shopify-email-dmarc": "2027-01-02",
 };
 
 export function guideDateLabel(date: string): string {
@@ -20,5 +21,10 @@ export function guideDateLabel(date: string): string {
 export const GUIDES_UPDATED_LABEL = guideDateLabel(GUIDES_UPDATED_ISO);
 
 export function guideUpdated(path: string): string | undefined {
-  return path.startsWith("/guides/") ? GUIDE_DATES[path] ?? GUIDES_UPDATED_ISO : undefined;
+  if (!path.startsWith("/guides/")) return undefined;
+  if (GUIDE_DATES[path]) return GUIDE_DATES[path];
+  if (path.startsWith("/guides/dmarc-spf-dkim-")) return "2027-01-02";
+  return GUIDES_UPDATED_ISO;
 }
+
+export const DMARC_TOOLS_UPDATED_ISO = "2027-01-02";

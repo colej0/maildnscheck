@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DmarcGenerator } from "@/components/dmarc-generator";
+import { DMARC_TOOLS_UPDATED_ISO, guideDateLabel } from "@/lib/site-dates";
 import { FaqSection, MonitorCta, RelatedLinks, Section, TOOL_LINKS, pageMetadata } from "@/components/seo-landing";
 import { dmarcGeneratorFaqs as faqs } from "@/content/faqs";
 
@@ -15,13 +16,14 @@ export default function Page() {
     <article className="container-dg py-14">
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Free DMARC tool</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">DMARC Record Generator</h1>
+      <p className="muted text-sm mt-3"><time dateTime={DMARC_TOOLS_UPDATED_ISO}>Updated {guideDateLabel(DMARC_TOOLS_UPDATED_ISO)}</time></p>
       <p className="muted text-lg mt-4 max-w-2xl">Build a valid DMARC TXT record in your browser. Pick the policy, subdomain policy, reporting addresses, and alignment, then copy the record for _dmarc.yourdomain.com.</p>
       <div className="mt-8"><DmarcGenerator /></div>
       <div className="mt-12 max-w-3xl grid gap-8">
         <Section title="How to use the generator">
           <ol className="grid gap-2 list-decimal pl-5">
             <li>Enter your domain so the host name is filled in.</li>
-            <li>Choose p=none if you are starting out, or quarantine/reject if legitimate senders already pass.</li>
+            <li>Choose p=none if you are starting out. Start with p=none for at least a month, then use p=quarantine for at least another month. Consider p=reject only after at least a month at each stage, once aggregate reports show legitimate mail passing and all your mail is signed with DKIM. If users of the domain post to Internet mailing lists, RFC 9989 section 7.4 recommends against p=reject, because lists can cause legitimate messages to fail DMARC. For such domains, consider staying at p=quarantine.</li>
             <li>Add a rua address so you receive aggregate reports.</li>
             <li>Copy the value and publish it as a TXT record, then verify it with the <Link prefetch={false} href="/dmarc-checker" className="text-[var(--accent-2)] underline">DMARC checker</Link>.</li>
           </ol>

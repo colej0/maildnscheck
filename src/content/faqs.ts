@@ -41,7 +41,7 @@ export const spfGeneratorFaqs: Faq[] = [
 ];
 
 export const dmarcGeneratorFaqs: Faq[] = [
-  { q: "Which DMARC policy should I start with?", a: "Most domains start with p=none so they can collect reports without affecting delivery. After confirming legitimate senders pass SPF or DKIM in alignment, move to quarantine and then reject." },
+  { q: "Which DMARC policy should I start with?", a: "Most domains start with p=none and a rua address so they can collect reports without affecting delivery. Start with p=none for at least a month, then use p=quarantine for at least another month. Consider p=reject only after at least a month at each stage, once aggregate reports show legitimate mail passing and all your mail is signed with DKIM. If users of the domain post to Internet mailing lists, RFC 9989 section 7.4 recommends against p=reject, because lists can cause legitimate messages to fail DMARC. For such domains, consider staying at p=quarantine." },
   { q: "Where do I publish the generated record?", a: "Add a TXT record with the host _dmarc.yourdomain.com (some DNS hosts only want _dmarc) and paste the generated value." },
   { q: "What does the sp tag do?", a: "sp sets the policy for subdomains. If it is omitted, subdomains use the policy in p." },
   { q: "What is the difference between relaxed and strict alignment?", a: "Relaxed alignment lets a subdomain of the From domain pass. Strict alignment requires an exact domain match. Relaxed is the default." },

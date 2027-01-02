@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLoggedIn } from "@/components/session-context";
-import { PricingTable } from "@/components/pricing-table";
 
 export function HeaderAccount() {
   const loggedIn = useLoggedIn();
@@ -14,9 +13,4 @@ export function HeaderAccount() {
       <Link prefetch={false} href="/signup" className="btn btn-primary text-sm">Monitor free</Link>
     </>
   );
-}
-
-export function SessionPricingTable({ stripeReady }: { stripeReady: boolean }) {
-  const loggedIn = useLoggedIn();
-  return <PricingTable loggedIn={loggedIn} stripeReady={stripeReady} />;
 }

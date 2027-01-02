@@ -64,6 +64,8 @@ export async function GET(request: Request) {
         score: result.score,
         grade: result.grade,
         spf: result.spf,
+        ...(result.requestedDomain ? { requestedDomain: result.requestedDomain } : {}),
+        ...(result.requestedHostSpf ? { requestedHostSpf: result.requestedHostSpf } : {}),
         dmarc: result.dmarc,
         dkim: result.dkim,
         mx: result.mx,

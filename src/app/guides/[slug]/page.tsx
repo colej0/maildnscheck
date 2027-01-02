@@ -1,4 +1,4 @@
-import { GUIDES_UPDATED_ISO, GUIDES_UPDATED_LABEL } from "@/lib/site-dates";
+import { GUIDES_UPDATED_ISO, guideDateLabel, guideUpdated } from "@/lib/site-dates";
 import { pageMetadata } from "@/components/seo-landing";
 import { notFound } from "next/navigation";
 import { DomainGrader } from "@/components/domain-grader";
@@ -19,12 +19,13 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const guide = getGuide(slug);
   if (!guide) notFound();
+  const updated = guideUpdated("/guides/" + guide.slug) ?? GUIDES_UPDATED_ISO;
   return (
     <article className="fix-guide container-dg py-14 max-w-3xl">
       <p className="text-sm text-[var(--accent)] font-semibold">{guide.platform}</p>
       <h1 className="text-4xl font-semibold mt-2">{guide.title}</h1>
       <p className="muted text-sm mt-3">
-        By MailDNSCheck · <time dateTime={GUIDES_UPDATED_ISO}>Updated {GUIDES_UPDATED_LABEL}</time>
+        By MailDNSCheck · <time dateTime={updated}>Updated {guideDateLabel(updated)}</time>
       </p>
       <p className="muted mt-4">{guide.summary}</p>
       <div className="mt-6">

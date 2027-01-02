@@ -21,7 +21,11 @@ vi.mock("@/lib/inspector", async (importOriginal) => {
     ...actual,
     inspectDomain: (domain: string) => actual.inspectDomain(domain, {
       resolver: createMemoryResolver({
-        txt: { "_dmarc.google.com": ["v=DMARC1; p=reject; rua=mailto:dmarc@google.com"] },
+        txt: {
+          "_dmarc.google.com": ["v=DMARC1; p=reject; rua=mailto:dmarc@google.com"],
+          "google.com": ["v=spf1 -all"],
+          "www.google.com": ["v=spf1 ~all"],
+        },
       }),
       skipNetworkExtras: true,
     }),
@@ -59,5 +63,23 @@ describe("GET /api/v1/check DMARC inheritance", () => {
       },
     });
     expect(body.dmarc.tags).toBeDefined();
+  });
+
+  it("adds the requested www host's SPF while keeping the base SPF", async () => {
+    const response = await GET(new Request("https://maildnscheck.com/api/v1/check?domain=www.google.com", {
+      headers: { authorization: "Bearer test" },
+    }));
+    const body = await response.json();
+    expect(body.domain).toBe("google.com");
+    expect(body.spf.record).toBe("v=spf1 -all");
+    expect(body.requestedDomain).toBe("www.google.com");
+    expect(body.requestedHostSpf).toMatchObject({ domain: "www.google.com", record: "v=spf1 ~all" });
+
+    const base = await GET(new Request("https://maildnscheck.com/api/v1/check?domain=google.com", {
+      headers: { authorization: "Bearer test" },
+    }));
+    const baseBody = await base.json();
+    expect(baseBody.spf.record).toBe("v=spf1 -all");
+    expect(baseBody.requestedHostSpf).toBeUndefined();
   });
 });

@@ -1,5 +1,10 @@
 import type { FixGuideContent } from "@/components/fix-guide";
 
+const mailingListCaution = {
+  title: "Before using p=reject on a domain whose users post to mailing lists",
+  body: "RFC 9989 section 7.4 recommends that domains hosting users who may post to Internet mailing lists should not publish p=reject. Mailing lists can modify messages or relay them, causing DMARC to fail and legitimate messages to be rejected; some lists then unsubscribe recipients when their messages bounce. If you still want to publish p=reject, first publish p=none for at least a month, then p=quarantine for at least another month, and compare the aggregate reports to see the effect on your users. Sign your messages with DKIM and do not rely on SPF alone. Tell your users that their participation in mailing lists may be affected, or prohibit posting to those lists from this domain. Otherwise, stay at p=quarantine.",
+};
+
 export const googleWorkspaceGuide: FixGuideContent = {
   path: "/guides/google-workspace-dmarc",
   eyebrow: "Google Workspace",
@@ -10,7 +15,7 @@ export const googleWorkspaceGuide: FixGuideContent = {
   records: [
     { label: "SPF", host: "@ (yourdomain.com)", type: "TXT", value: "v=spf1 include:_spf.google.com ~all", note: "Merge with other senders into this single record. Never publish a second v=spf1 record." },
     { label: "DKIM", host: "google._domainkey", type: "TXT", value: "v=DKIM1; k=rsa; p=MIIBIjANBgkq... (generated in Admin console)", note: "Copy the exact value Google generates. The default selector is google." },
-    { label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com", note: "Start at p=none to collect reports, then move to quarantine and reject." },
+    { label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com", note: "Start at p=none for at least a month, then use p=quarantine for at least another month before considering p=reject." },
     { label: "MX (receiving)", host: "@", type: "MX", value: "1 smtp.google.com", note: "Google's current single MX record for new setups. Older setups use the five ASPMX records." },
   ],
   steps: [
@@ -20,8 +25,9 @@ export const googleWorkspaceGuide: FixGuideContent = {
     { title: "Start DKIM authentication", body: "Wait for DNS to propagate (often minutes, sometimes up to 48 hours), then return to Authenticate email and click Start authentication. The status should change to authenticating email with DKIM." },
     { title: "Add a DMARC record at p=none", body: "Create a TXT record at _dmarc with the value below, using a mailbox or reporting address you control for rua. This turns on reporting without affecting delivery.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" }] },
     { title: "Verify with the live grader", body: "Run the grader at the top of this page. Confirm SPF is valid with 10 or fewer lookups, DKIM shows the google selector with a public key, and DMARC is present. Send a test message to a Gmail address and check Show original: SPF, DKIM, and DMARC should all say PASS." },
-    { title: "Enforce DMARC", body: "After a few weeks of clean reports showing your legitimate mail passing, move to p=quarantine and then p=reject so spoofed mail is blocked." },
+    { title: "Enforce DMARC", body: "Stay at p=none for at least a month while reviewing the aggregate reports requested by rua. If legitimate mail is passing, change to p=quarantine and stay there for at least another month. Only then consider p=reject, and only if aggregate reports show no legitimate failures and your mail is signed with DKIM. Read the mailing-list caution above before publishing p=reject." },
   ],
+  caution: mailingListCaution,
   tips: [
     "Publishing a second SPF record instead of merging include:_spf.google.com into the existing one.",
     "Generating the DKIM key but forgetting to click Start authentication in the Admin console.",
@@ -64,8 +70,9 @@ export const microsoft365Guide: FixGuideContent = {
     { title: "Enable DKIM signing", body: "Return to the DKIM page and switch Sign messages for this domain with DKIM signatures to Enabled. If you see a CNAME error, DNS has not propagated yet; wait and try again." },
     { title: "Publish DMARC at p=none", body: "Create a TXT record at _dmarc with the value below. Microsoft 365 mail aligns DKIM with your custom domain once DKIM signing is on, so DMARC can pass on DKIM even when mail is forwarded.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" }] },
     { title: "Verify", body: "Run the live grader above and check selector1 and selector2. Send a test to Outlook.com or Gmail and confirm the headers show dkim=pass with header.d equal to your domain and dmarc=pass." },
-    { title: "Move to enforcement", body: "Once reports show legitimate sources passing, change p=none to p=quarantine, then p=reject." },
+    { title: "Move to enforcement", body: "Stay at p=none for at least a month while reviewing the aggregate reports requested by rua. Once reports show legitimate sources passing, change p=none to p=quarantine and stay there for at least another month. Only then consider p=reject, and only if aggregate reports show no legitimate failures and your mail is signed with DKIM. Read the mailing-list caution above before publishing p=reject." },
   ],
+  caution: mailingListCaution,
   tips: [
     "Publishing DKIM as TXT records instead of the CNAMEs Microsoft provides.",
     "Enabling DKIM before both CNAMEs resolve, which produces an error in the portal.",
@@ -102,8 +109,9 @@ export const shopifyGuide: FixGuideContent = {
     { title: "Keep a single SPF record", body: "If Shopify or your mailbox provider asks for an SPF include, merge it into the one existing v=spf1 record on your root domain. Follow the values shown in the Shopify admin rather than guessing an include." },
     { title: "Add DMARC if missing", body: "Publish a TXT record at _dmarc. Start with p=none so you can see reports before enforcing.", records: [{ label: "DMARC", host: "_dmarc", type: "TXT", value: "v=DMARC1; p=none; rua=mailto:dmarc-reports@yourdomain.com" }] },
     { title: "Verify in Shopify and with the grader", body: "Return to the sender email authentication screen and verify. Then re-run the grader. Place a test order or send a test Shopify Email to Gmail and check Show original for SPF, DKIM, and DMARC PASS." },
-    { title: "Watch for other senders", body: "Review apps, helpdesks, and marketing tools that send as your domain. Each must pass aligned SPF or DKIM before you move DMARC to quarantine or reject." },
+    { title: "Watch for other senders", body: "Review apps, helpdesks, and marketing tools that send as your domain. Each must pass aligned SPF or DKIM before you move DMARC to quarantine or reject. Stay at p=none for at least a month and then at p=quarantine for at least another month before considering p=reject." },
   ],
+  caution: mailingListCaution,
   tips: [
     "Using a free mailbox address (such as @gmail.com or @yahoo.com) as the sender email, which cannot be authenticated for your domain and often fails DMARC.",
     "Adding Shopify's records with the domain duplicated in the host field.",
@@ -186,8 +194,8 @@ export const dmarcQuarantineGuide: FixGuideContent = {
     { title: "Keep monitoring", body: "New vendors and DNS edits can break alignment later. Monitor DMARC continuously and review reports after any change to your sending stack." },
   ],
   caution: {
-    title: "Before using p=reject on a domain whose users post to mailing lists",
-    body: "RFC 9989 section 7.4 recommends that domains hosting users who may post to Internet mailing lists should not publish p=reject. Mailing lists can modify messages or relay them, causing DMARC to fail and legitimate messages to be rejected; some lists then unsubscribe recipients when their messages bounce. If you still want to publish p=reject, first publish p=none for at least a month, then p=quarantine for at least another month, and compare the aggregate reports to see the effect on your users. Sign your messages with DKIM and do not rely on SPF alone. Tell your users that their participation in mailing lists may be affected, or prohibit posting to those lists from this domain. Otherwise, stay at p=quarantine.",
+    title: mailingListCaution.title,
+    body: mailingListCaution.body,
   },
   tips: [
     "Jumping straight to p=reject before reviewing reports.",

@@ -15,9 +15,11 @@ describe("site audit regressions", () => {
       "/guides/dmarc-quarantine-to-reject",
       "/guides/google-workspace-dmarc",
       "/guides/microsoft-365-dmarc",
+      "/guides/shopify-email-dmarc",
     ];
     for (const guide of guides) {
-      expect(guide.lastModified).toBe(changedToday.includes(new URL(guide.url).pathname) ? "2027-01-02" : GUIDES_UPDATED_ISO);
+      const path = new URL(guide.url).pathname;
+      expect(guide.lastModified).toBe(changedToday.includes(path) || path.startsWith("/guides/dmarc-spf-dkim-") ? "2027-01-02" : GUIDES_UPDATED_ISO);
     }
     expect(GUIDES_UPDATED_LABEL).toBe(
       new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })

@@ -21,7 +21,7 @@ import { dmarcianVs, easyDmarcVs, mxtoolboxVs } from "@/content/vs-pages";
 import type { FixGuideContent } from "@/components/fix-guide";
 import type { Faq } from "@/components/seo-landing";
 import type { VsPage } from "@/components/vs-landing";
-import { guideUpdated } from "@/lib/site-dates";
+import { DMARC_TOOLS_UPDATED_ISO, guideUpdated } from "@/lib/site-dates";
 import { pricingFaqs } from "@/content/pricing-faqs";
 
 type Json = Record<string, unknown>;
@@ -247,7 +247,7 @@ export function structuredDataForPath(rawPath: string | null | undefined): Json 
     graph.push(pricingOffers(), faqJsonLd(pricingFaqs), breadcrumb([["Pricing", "/pricing"]]));
   } else if (TOOL_PAGES[path]) {
     const tool = TOOL_PAGES[path];
-    graph.push(webApp(tool.name, path), faqJsonLd(tool.faqs), breadcrumb([[tool.crumb, path]]));
+    graph.push(path === "/dmarc-checker" || path === "/dmarc-generator" ? { ...webApp(tool.name, path), dateModified: DMARC_TOOLS_UPDATED_ISO } : webApp(tool.name, path), faqJsonLd(tool.faqs), breadcrumb([[tool.crumb, path]]));
   } else if (FIX_GUIDES[path]) {
     const guide = FIX_GUIDES[path];
     graph.push(...fixGuideNodes(guide), breadcrumb([["Guides", "/guides"], [guide.title, path]]));

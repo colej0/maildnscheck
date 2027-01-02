@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { DomainGrader } from "@/components/domain-grader";
-import { SessionPricingTable } from "@/components/header-account";
+import { SessionPricingTable } from "@/components/session-pricing-table";
 import { isStripeConfigured } from "@/lib/env";
 import { pageMetadata } from "@/components/seo-landing";
 import { TrustSignals } from "@/components/trust-signals";

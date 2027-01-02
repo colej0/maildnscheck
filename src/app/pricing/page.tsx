@@ -2,7 +2,7 @@ import { FaqSection, pageMetadata } from "@/components/seo-landing";
 import { pricingFaqs } from "@/content/pricing-faqs";
 import { TrustSignals } from "@/components/trust-signals";
 import Link from "next/link";
-import { SessionPricingTable } from "@/components/header-account";
+import { SessionPricingTable } from "@/components/session-pricing-table";
 import { isStripeConfigured } from "@/lib/env";
 
 export const metadata = pageMetadata(

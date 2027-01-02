@@ -85,7 +85,7 @@ function g(slug: string, platform: string, spfInclude: string, dkimSelector: str
       `Inventory every service that sends mail as your domain, including ${platform}, your mailbox provider, and any CRM or billing tool.`,
       `Publish exactly one SPF TXT record on the apex that includes ${spfInclude} plus every other sender, ending in ~all or -all.`,
       `Enable DKIM in ${platform} and publish the ${dkimSelector} selector (or the CNAME values the console shows).`,
-      `Add a DMARC record at _dmarc.yourdomain with p=none and a rua address, then move to quarantine or reject after reports look clean.`,
+      `Add a DMARC record at _dmarc.yourdomain with p=none and a rua address, stay at p=none for at least a month, then move to p=quarantine for at least another month. Only consider p=reject after both periods if aggregate reports show legitimate mail passing and your mail is signed with DKIM. If users of the domain post to Internet mailing lists, RFC 9989 section 7.4 recommends against p=reject, because lists can cause legitimate messages to fail DMARC. For such domains, consider staying at p=quarantine.`,
       `Re-run the MailDNSCheck grader to confirm SPF lookups stay at or under 10 and that DMARC alignment passes.`,
     ],
     faqs: [

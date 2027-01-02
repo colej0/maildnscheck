@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DMARC_TOOLS_UPDATED_ISO, guideDateLabel } from "@/lib/site-dates";
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/structured-data";
 import { socialImage } from "@/lib/social";
@@ -150,6 +151,7 @@ export function ToolLanding({
     <article className="container-dg py-14">
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">{eyebrow}</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">{h1}</h1>
+      {path === "/dmarc-checker" ? <p className="muted text-sm mt-3"><time dateTime={DMARC_TOOLS_UPDATED_ISO}>Updated {guideDateLabel(DMARC_TOOLS_UPDATED_ISO)}</time></p> : null}
       <p className="muted text-lg mt-4 max-w-2xl">{intro}</p>
       <div className="mt-8 max-w-2xl">
         <DomainGrader showSelector={showSelector} cta={cta} toolPath={path} />

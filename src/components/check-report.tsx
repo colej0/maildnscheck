@@ -70,7 +70,7 @@ export function CheckReport({
 
       {result.requestedDomain && result.requestedDomain !== result.domain ? (
         <p className="card p-4 text-sm muted break-words">
-          DMARC discovery started at {result.requestedDomain}. SPF, DKIM, MX, and the other mail checks show the records for {result.domain}, where a website&apos;s email is usually configured. Monitoring also uses {result.domain}.
+          DMARC discovery started at {result.requestedDomain}. SPF, DKIM, MX, and the other mail checks show the records for {result.domain}, where a website&apos;s email is usually configured.{result.requestedHostSpf ? <> {result.requestedDomain} also publishes its own SPF record, shown below.</> : null} Monitoring also uses {result.domain}.
         </p>
       ) : null}
 
@@ -120,7 +120,21 @@ export function CheckReport({
       </section>
 
       <section className="grid md:grid-cols-2 gap-4">
-        <RecordCard title="SPF" value={result.spf.record ?? "No SPF record"} />
+        {result.requestedHostSpf ? (
+          <>
+            <RecordCard
+              title={"SPF for " + result.requestedHostSpf.domain + " (requested host)"}
+              value={[
+                ...result.requestedHostSpf.records,
+                "DNS lookups: " + result.requestedHostSpf.lookupCount + "/" + result.requestedHostSpf.lookupLimit,
+                ...result.requestedHostSpf.permerrorReasons,
+              ].join("\n")}
+            />
+            <RecordCard title={"SPF for " + result.domain + " (base domain)"} value={result.spf.record ?? "No SPF record"} />
+          </>
+        ) : (
+          <RecordCard title="SPF" value={result.spf.record ?? "No SPF record"} />
+        )}
         <RecordCard title="DMARC" value={[
           result.dmarc.inheritance?.description,
           result.dmarc.record ?? "No DMARC record",

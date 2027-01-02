@@ -163,6 +163,7 @@ export type DnsFix = {
 
 export type InspectionResult = {
   domain: string;
+  requestedHostSpf?: SpfResult & { domain: string };
   requestedDomain?: string;
   checkedAt: string;
   durationMs: number;

@@ -32,7 +32,7 @@ export default function Page() {
         </ul>
       </Section>
       <Section title="Moving from monitoring to enforcement">
-        <p>Many domains start at p=none to see who sends mail on their behalf. Once legitimate senders pass SPF or DKIM in alignment, teams typically move to quarantine and then reject. Gmail, Yahoo, and Microsoft have introduced authentication requirements for bulk and other senders, so a missing or broken DMARC record can affect delivery.</p>
+        <p>Many domains start at p=none with a rua address to see who sends mail on their behalf. Start with p=none for at least a month, then use p=quarantine for at least another month. Consider p=reject only after at least a month at each stage, once aggregate reports show legitimate mail passing and all your mail is signed with DKIM. If users of the domain post to Internet mailing lists, RFC 9989 section 7.4 recommends against p=reject, because lists can cause legitimate messages to fail DMARC. For such domains, consider staying at p=quarantine. Gmail, Yahoo, and Microsoft have introduced authentication requirements for bulk and other senders, so a missing or broken DMARC record can affect delivery.</p>
         <p>Need a record? Build one with the <Link prefetch={false} href="/dmarc-generator" className="text-[var(--accent-2)] underline">DMARC record generator</Link>.</p>
       </Section>
       <Section title="Common DMARC problems">

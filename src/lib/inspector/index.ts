@@ -30,7 +30,7 @@ export async function inspectDomain(input: string, options: InspectOptions = {})
   const started = Date.now();
   const resolver = options.resolver ?? createNodeResolver();
 
-  const [spf, dmarc, dkim, mx, ns, caa, mtaSts, bimi, tls] = await Promise.all([
+  const [spf, dmarc, dkim, mx, ns, caa, mtaSts, bimi, tls, requestedSpf] = await Promise.all([
     inspectSpf(domain, resolver),
     inspectDmarc(dmarcDomain, resolver),
     inspectDkim(domain, resolver, options.customSelector),
@@ -52,6 +52,9 @@ export async function inspectDomain(input: string, options: InspectOptions = {})
           error: "TLS skipped in offline inspection",
         })
       : inspectTls(domain),
+    dmarcDomain !== domain
+      ? inspectSpf(dmarcDomain, resolver).catch(() => null)
+      : Promise.resolve(null),
   ]);
 
   const mxIps = mx.hosts.flatMap((host) => host.ipv4);
@@ -63,6 +66,7 @@ export async function inspectDomain(input: string, options: InspectOptions = {})
   if (dmarcDomain !== domain) dmarc.checkedDomain = dmarcDomain;
   const partial = {
     domain,
+    ...(requestedSpf?.present ? { requestedHostSpf: { domain: dmarcDomain, ...requestedSpf } } : {}),
     ...(dmarcDomain !== domain ? { requestedDomain: dmarcDomain } : {}),
     spf, dmarc, dkim, mx, ns, caa, mtaSts, bimi, dnsbl, tls,
   };

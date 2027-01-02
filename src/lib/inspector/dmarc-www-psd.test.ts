@@ -34,7 +34,8 @@ describe("DMARC discovery for www hostnames", () => {
     expect(result.spf.record).toBe("v=spf1 -all");
     expect(result.dkim.found).toBe(true);
     expect(result.mx.hosts.map((host) => host.exchange)).toEqual(["mx.ohio.edu"]);
-    expect(m.calls).not.toContain("www.ohio.edu");
+    // The www host is queried once, only to look for its own SPF record.
+    expect(m.calls.filter((name) => name === "www.ohio.edu")).toEqual(["www.ohio.edu"]);
     expect(m.calls).not.toContain("google._domainkey.www.ohio.edu");
   });
 
