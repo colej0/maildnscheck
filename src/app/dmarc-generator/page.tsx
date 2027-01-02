@@ -23,7 +23,7 @@ export default function Page() {
             <li>Enter your domain so the host name is filled in.</li>
             <li>Choose p=none if you are starting out, or quarantine/reject if legitimate senders already pass.</li>
             <li>Add a rua address so you receive aggregate reports.</li>
-            <li>Copy the value and publish it as a TXT record, then verify it with the <Link href="/dmarc-checker" className="text-[var(--accent-2)] underline">DMARC checker</Link>.</li>
+            <li>Copy the value and publish it as a TXT record, then verify it with the <Link prefetch={false} href="/dmarc-checker" className="text-[var(--accent-2)] underline">DMARC checker</Link>.</li>
           </ol>
         </Section>
         <Section title="DMARC tags explained">

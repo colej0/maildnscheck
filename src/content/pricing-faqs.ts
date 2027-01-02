@@ -6,6 +6,14 @@ export const pricingFaqs: Faq[] = [
     a: "Yes. You can grade domains without an account, and a free account includes monitoring for one domain. No credit card is required for the free plan.",
   },
   {
+    q: "What counts as a domain?",
+    a: "Each domain you add to your dashboard counts as one monitored domain. Your plan sets how many domains you can monitor: 1 on Free, 10 on Starter, 50 on Agency, and 200 on MSP. One-off checks with the free grader do not require an account.",
+  },
+  {
+    q: "Do subscriptions renew automatically?",
+    a: "Yes. Subscriptions are billed in advance monthly or annually and renew automatically until you cancel. Cancelling stops future renewals. You can review the billing details in our Terms of Service before subscribing.",
+  },
+  {
     q: "Can I pay annually?",
     a: "Yes. Paid plans are available with monthly or annual billing. Annual billing saves about two months compared with paying monthly.",
   },

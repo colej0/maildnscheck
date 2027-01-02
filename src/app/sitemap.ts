@@ -15,7 +15,7 @@ const STATIC_PATHS: Array<[path: string, lastModified: string, priority: number]
   ["/terms", "2026-12-22", 0.3],
   ["/guides", "2026-12-31", 0.7],
   ["/errors", "2026-12-31", 0.7],
-  ["/compare", "2026-12-31", 0.7],
+  ["/compare", "2027-01-02", 0.7],
   ["/guides/google-workspace-dmarc", guideUpdated("/guides/google-workspace-dmarc")!, 0.7],
   ["/guides/microsoft-365-dmarc", guideUpdated("/guides/microsoft-365-dmarc")!, 0.7],
   ["/guides/shopify-email-dmarc", guideUpdated("/guides/shopify-email-dmarc")!, 0.7],

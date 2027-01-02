@@ -45,15 +45,15 @@ export default function SupportPage() {
 
       <h2 className="text-2xl font-semibold mt-10">Quick links</h2>
       <div className="grid sm:grid-cols-3 gap-3 mt-4">
-        <Link href="/pricing" className="card p-4">
+        <Link prefetch={false} href="/pricing" className="card p-4">
           <div className="font-medium">Pricing</div>
           <div className="text-sm muted mt-1">Free, Starter, Agency, and MSP plans</div>
         </Link>
-        <Link href="/privacy" className="card p-4">
+        <Link prefetch={false} href="/privacy" className="card p-4">
           <div className="font-medium">Privacy Policy</div>
           <div className="text-sm muted mt-1">How we handle data</div>
         </Link>
-        <Link href="/terms" className="card p-4">
+        <Link prefetch={false} href="/terms" className="card p-4">
           <div className="font-medium">Terms of Service</div>
           <div className="text-sm muted mt-1">Rules for using MailDNSCheck</div>
         </Link>
@@ -73,7 +73,7 @@ export default function SupportPage() {
       <div className="card p-5 mt-4 grid gap-3 text-sm">
         <p className="muted">
           The MSP plan ($149/mo or $1,500/yr) includes REST API access. Create an API key in{" "}
-          <Link href="/app/settings#api-keys" className={linkClass}>Settings</Link>, then send it as a Bearer token.
+          <Link prefetch={false} href="/app/settings#api-keys" className={linkClass}>Settings</Link>, then send it as a Bearer token.
           Keys are shown once and stored only as a SHA-256 hash; revoke a key anytime from Settings.
         </p>
         <pre tabIndex={0} role="region" aria-label="REST API example request" className="mono text-xs overflow-x-auto whitespace-pre">{`curl -H "Authorization: Bearer mdc_live_YOUR_API_KEY" \\
@@ -87,7 +87,7 @@ export default function SupportPage() {
       </div>
 
       <p className="muted mt-8 text-sm">
-        More reading: <Link href="/guides" className={linkClass}>setup guides</Link> and <Link href="/errors" className={linkClass}>bounce fixes</Link>.
+        More reading: <Link prefetch={false} href="/guides" className={linkClass}>setup guides</Link> and <Link prefetch={false} href="/errors" className={linkClass}>bounce fixes</Link>.
       </p>
     </div>
   );

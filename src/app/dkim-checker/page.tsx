@@ -36,9 +36,9 @@ export default function Page() {
       </Section>
       <Section title="Common DKIM problems">
         <ul className="grid gap-2">
-          <li>• <Link href="/errors/dkim-signature-missing" className="text-[var(--accent-2)] underline">DKIM signature missing</Link></li>
-          <li>• <Link href="/errors/dkim-body-hash-mismatch" className="text-[var(--accent-2)] underline">DKIM body hash mismatch</Link></li>
-          <li>• <Link href="/guides" className="text-[var(--accent-2)] underline">DKIM setup guides by provider</Link></li>
+          <li>• <Link prefetch={false} href="/errors/dkim-signature-missing" className="text-[var(--accent-2)] underline">DKIM signature missing</Link></li>
+          <li>• <Link prefetch={false} href="/errors/dkim-body-hash-mismatch" className="text-[var(--accent-2)] underline">DKIM body hash mismatch</Link></li>
+          <li>• <Link prefetch={false} href="/guides" className="text-[var(--accent-2)] underline">DKIM setup guides by provider</Link></li>
         </ul>
       </Section>
     </ToolLanding>

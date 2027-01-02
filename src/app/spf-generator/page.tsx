@@ -23,7 +23,7 @@ export default function Page() {
             <li>Check every service that sends mail as your domain, including newsletters, invoices, and support tools.</li>
             <li>Add any other include domains or dedicated sending IPs.</li>
             <li>Watch the lookup count and keep it at or under 10.</li>
-            <li>Copy the record, publish it as the domain&apos;s only SPF TXT record, and verify it with the <Link href="/spf-checker" className="text-[var(--accent-2)] underline">SPF checker</Link>.</li>
+            <li>Copy the record, publish it as the domain&apos;s only SPF TXT record, and verify it with the <Link prefetch={false} href="/spf-checker" className="text-[var(--accent-2)] underline">SPF checker</Link>.</li>
           </ol>
         </Section>
         <Section title="SPF mechanisms explained">

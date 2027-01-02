@@ -65,7 +65,7 @@ export function VsLanding({ page }: { page: VsPage }) {
         <div className="flex flex-wrap gap-2 mt-3">
           {[["/vs/mxtoolbox", "vs MxToolbox"], ["/vs/easydmarc", "vs EasyDMARC"], ["/vs/dmarcian", "vs dmarcian"], ["/for/agencies", "For agencies & MSPs"], ["/pricing", "MailDNSCheck pricing"]]
             .filter(([href]) => href !== page.path)
-            .map(([href, label]) => <Link key={href} href={href} className="btn btn-ghost text-sm">{label}</Link>)}
+            .map(([href, label]) => <Link prefetch={false} key={href} href={href} className="btn btn-ghost text-sm">{label}</Link>)}
         </div>
       </section>
 

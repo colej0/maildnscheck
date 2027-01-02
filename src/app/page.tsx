@@ -4,6 +4,7 @@ import { DomainGrader } from "@/components/domain-grader";
 import { SessionPricingTable } from "@/components/header-account";
 import { isStripeConfigured } from "@/lib/env";
 import { pageMetadata } from "@/components/seo-landing";
+import { TrustSignals } from "@/components/trust-signals";
 
 export const metadata: Metadata = {
   ...pageMetadata(
@@ -29,7 +30,7 @@ export default async function HomePage() {
           <DomainGrader cta="Run free audit" />
         </div>
         <div className="flex flex-wrap gap-4 mt-6 text-sm muted">
-          <span>No login required</span>
+          <span>Free, no signup for one-off checks</span>
           <span>Native DNS + TLS checks</span>
           <span>10 domains for $29/mo</span>
         </div>
@@ -61,7 +62,7 @@ export default async function HomePage() {
       <section className="container-dg mt-16">
         <div className="flex items-end justify-between gap-4 mb-6">
           <h2 className="text-2xl font-semibold">Free checkers</h2>
-          <Link href="/guides" className="text-sm muted">Browse setup guides</Link>
+          <Link prefetch={false} href="/guides" className="text-sm muted">Browse setup guides</Link>
         </div>
         <div className="grid md:grid-cols-4 gap-3">
           {[
@@ -70,7 +71,7 @@ export default async function HomePage() {
             ["/dkim-checker", "DKIM checker"],
             ["/blacklist-checker", "Blacklist checker"],
           ].map(([href, label]) => (
-            <Link key={href} href={href} className="card p-4 font-medium">{label}</Link>
+            <Link prefetch={false} key={href} href={href} className="card p-4 font-medium">{label}</Link>
           ))}
         </div>
       </section>
@@ -83,6 +84,16 @@ export default async function HomePage() {
           lists DMARC Plus at $44.99/mo for 2 domains (as of December 31, 2026).
         </p>
         <SessionPricingTable stripeReady={isStripeConfigured()} />
+      </section>
+      <section className="container-dg">
+        <TrustSignals />
+        <div className="card p-6 mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-xl font-semibold">Monitor your first domain free</h2>
+            <p className="muted text-sm mt-2">Daily checks and email alerts for one domain. No credit card required for the free plan.</p>
+          </div>
+          <Link prefetch={false} href="/signup" className="btn btn-primary shrink-0 text-center">Monitor one domain free</Link>
+        </div>
       </section>
     </div>
   );

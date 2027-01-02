@@ -27,7 +27,7 @@ export function PricingTable({ loggedIn = false, stripeReady = false }: { logged
                 {plan.features.map((feature) => <li key={feature}>• {feature}</li>)}
               </ul>
               {plan.id === "FREE" ? (
-                <Link href="/signup" className="btn btn-ghost mt-5">Start free</Link>
+                <Link prefetch={false} href="/signup" className="btn btn-ghost mt-5">Start free</Link>
               ) : loggedIn && stripeReady ? (
                 <form action="/api/billing/checkout" method="post" className="mt-5">
                   <input type="hidden" name="plan" value={plan.id} />
@@ -35,7 +35,7 @@ export function PricingTable({ loggedIn = false, stripeReady = false }: { logged
                   <button className="btn btn-primary w-full" type="submit">Upgrade</button>
                 </form>
               ) : (
-                <Link href={loggedIn ? "/app/settings" : `/signup?plan=${plan.id.toLowerCase()}&next=${encodeURIComponent(`/checkout/start?plan=${plan.id.toLowerCase()}&interval=${annual ? "year" : "month"}`)}`} className="btn btn-primary mt-5">
+                <Link prefetch={false} href={loggedIn ? "/app/settings" : `/signup?plan=${plan.id.toLowerCase()}&next=${encodeURIComponent(`/checkout/start?plan=${plan.id.toLowerCase()}&interval=${annual ? "year" : "month"}`)}`} className="btn btn-primary mt-5">
                   {stripeReady ? "Choose plan" : "Join waitlist"}
                 </Link>
               )}

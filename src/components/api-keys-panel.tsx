@@ -83,7 +83,7 @@ export function ApiKeysPanel({ plan }: { plan: string }) {
           <p className="text-sm">
             REST API access is available on the <strong>MSP plan ($149/mo or $1,500/yr)</strong>. Your current plan is {plan}.
           </p>
-          <Link href="/pricing" className="btn btn-primary w-fit text-sm">Upgrade to MSP</Link>
+          <Link prefetch={false} href="/pricing" className="btn btn-primary w-fit text-sm">Upgrade to MSP</Link>
         </div>
       ) : (
         <form onSubmit={create} className="flex flex-col sm:flex-row gap-2">
@@ -159,7 +159,7 @@ export function ApiKeysPanel({ plan }: { plan: string }) {
           <div className="text-sm font-semibold">Example request</div>
           <pre tabIndex={0} role="region" aria-label="API key example request" className="mono text-xs mt-2 overflow-x-auto whitespace-pre">{curl}</pre>
           <p className="muted text-xs mt-2">
-            Optional <span className="mono">&amp;selector=</span> checks a specific DKIM selector. See <Link href="/support#rest-api" className="underline underline-offset-4">REST API docs</Link>.
+            Optional <span className="mono">&amp;selector=</span> checks a specific DKIM selector. See <Link prefetch={false} href="/support#rest-api" className="underline underline-offset-4">REST API docs</Link>.
           </p>
         </div>
       ) : null}

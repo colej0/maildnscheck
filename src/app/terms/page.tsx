@@ -34,7 +34,7 @@ export default function TermsPage() {
 
       <h2 className="text-2xl font-semibold mt-10">Paid plans and billing</h2>
       <ul className={listClass}>
-        <li>Paid plans are Starter ($29/month), Agency ($79/month), and MSP ($149/month), with discounted annual billing available. Current pricing and features are listed on the <Link href="/pricing" className={linkClass}>Pricing page</Link>.</li>
+        <li>Paid plans are Starter ($29/month), Agency ($79/month), and MSP ($149/month), with discounted annual billing available. Current pricing and features are listed on the <Link prefetch={false} href="/pricing" className={linkClass}>Pricing page</Link>.</li>
         <li>Subscriptions are billed in advance through Stripe, our payment processor, on a monthly or annual basis and renew automatically until cancelled.</li>
         <li>You can cancel anytime from the Stripe customer portal in your dashboard settings or by emailing <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>{SUPPORT_EMAIL}</a>. Cancellation stops future renewals, and your paid features remain available until the end of the current billing period.</li>
         <li>We may change plan prices or features with reasonable notice; changes apply from your next billing period.</li>
@@ -100,7 +100,7 @@ export default function TermsPage() {
       <h2 className="text-2xl font-semibold mt-10">Contact</h2>
       <p className="muted mt-3">
         Questions about these Terms: <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>{SUPPORT_EMAIL}</a>. See also our{" "}
-        <Link href="/privacy" className={linkClass}>Privacy Policy</Link> and <Link href="/support" className={linkClass}>Support page</Link>.
+        <Link prefetch={false} href="/privacy" className={linkClass}>Privacy Policy</Link> and <Link prefetch={false} href="/support" className={linkClass}>Support page</Link>.
       </p>
     </article>
   );

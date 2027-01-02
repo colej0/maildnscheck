@@ -16,7 +16,7 @@ export default function GuidesIndex() {
       <p className="muted mt-3">Copy-paste authentication setup for the mailbox providers and ESPs that actually send your mail.</p>
       <div className="grid md:grid-cols-2 gap-3 mt-8">
         {GUIDES.map((guide) => (
-          <Link key={guide.slug} href={guideHref(guide.slug)} className="card p-4">
+          <Link prefetch={false} key={guide.slug} href={guideHref(guide.slug)} className="card p-4">
             <div className="font-medium">{guide.platform}</div>
             <div className="text-sm muted mt-1">{guide.title}</div>
           </Link>
@@ -31,7 +31,7 @@ export default function GuidesIndex() {
           ["/guides/fix-spf-permerror", "SPF troubleshooting", "How to Fix SPF PermError (Too Many DNS Lookups)"],
           ["/guides/dmarc-quarantine-to-reject", "DMARC enforcement", "How to Safely Move DMARC from p=none to p=quarantine and p=reject"],
         ].map(([href, platform, title]) => (
-          <Link key={href} href={href} className="card p-4">
+          <Link prefetch={false} key={href} href={href} className="card p-4">
             <div className="font-medium">{platform}</div>
             <div className="text-sm muted mt-1">{title}</div>
           </Link>

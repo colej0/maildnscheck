@@ -32,14 +32,14 @@ export default function Page() {
       </Section>
       <Section title="Moving from monitoring to enforcement">
         <p>Many domains start at p=none to see who sends mail on their behalf. Once legitimate senders pass SPF or DKIM in alignment, teams typically move to quarantine and then reject. Gmail, Yahoo, and Microsoft have introduced authentication requirements for bulk and other senders, so a missing or broken DMARC record can affect delivery.</p>
-        <p>Need a record? Build one with the <Link href="/dmarc-generator" className="text-[var(--accent-2)] underline">DMARC record generator</Link>.</p>
+        <p>Need a record? Build one with the <Link prefetch={false} href="/dmarc-generator" className="text-[var(--accent-2)] underline">DMARC record generator</Link>.</p>
       </Section>
       <Section title="Common DMARC problems">
         <ul className="grid gap-2">
-          <li>• <Link href="/errors/dmarc-alignment-failed" className="text-[var(--accent-2)] underline">DMARC alignment failed</Link></li>
-          <li>• <Link href="/errors/dmarc-p-none-rejected" className="text-[var(--accent-2)] underline">DMARC p=none and rejected mail</Link></li>
-          <li>• <Link href="/errors/dmarc-rua-not-received" className="text-[var(--accent-2)] underline">DMARC rua reports not received</Link></li>
-          <li>• <Link href="/errors/550-5-7-515-outlook-dmarc-required" className="text-[var(--accent-2)] underline">Outlook 550 5.7.515 DMARC required</Link></li>
+          <li>• <Link prefetch={false} href="/errors/dmarc-alignment-failed" className="text-[var(--accent-2)] underline">DMARC alignment failed</Link></li>
+          <li>• <Link prefetch={false} href="/errors/dmarc-p-none-rejected" className="text-[var(--accent-2)] underline">DMARC p=none and rejected mail</Link></li>
+          <li>• <Link prefetch={false} href="/errors/dmarc-rua-not-received" className="text-[var(--accent-2)] underline">DMARC rua reports not received</Link></li>
+          <li>• <Link prefetch={false} href="/errors/550-5-7-515-outlook-dmarc-required" className="text-[var(--accent-2)] underline">Outlook 550 5.7.515 DMARC required</Link></li>
         </ul>
       </Section>
     </ToolLanding>

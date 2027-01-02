@@ -102,7 +102,7 @@ export function FixGuide({ guide }: { guide: FixGuideContent }) {
           DNS changes, vendor migrations, and expired DKIM keys break authentication silently. MailDNSCheck re-checks your domains on a schedule and alerts you when SPF, DKIM, DMARC, blacklist, or SSL results change.
         </p>
         <div className="flex flex-wrap gap-3 mt-4">
-          <Link href="/signup" className="btn btn-primary">Start 24/7 monitoring free</Link>
+          <Link prefetch={false} href="/signup" className="btn btn-primary">Start 24/7 monitoring free</Link>
           <a href={CHROME_EXTENSION_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             Add the Chrome extension
           </a>
@@ -126,7 +126,7 @@ export function FixGuide({ guide }: { guide: FixGuideContent }) {
         <h2 className="text-lg font-semibold">Related guides and tools</h2>
         <div className="flex flex-wrap gap-2 mt-3 text-sm">
           {guide.related.map(([href, label]) => (
-            <Link key={href} href={href} className="btn btn-ghost text-sm">{label}</Link>
+            <Link prefetch={false} key={href} href={href} className="btn btn-ghost text-sm">{label}</Link>
           ))}
         </div>
       </section>

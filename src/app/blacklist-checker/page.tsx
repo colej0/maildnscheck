@@ -34,7 +34,7 @@ export default function Page() {
       </Section>
       <Section title="Related">
         <ul className="grid gap-2">
-          <li>• <Link href="/errors/550-blacklist-rejected" className="text-[var(--accent-2)] underline">550 rejected: blacklisted</Link></li>
+          <li>• <Link prefetch={false} href="/errors/550-blacklist-rejected" className="text-[var(--accent-2)] underline">550 rejected: blacklisted</Link></li>
         </ul>
       </Section>
     </ToolLanding>

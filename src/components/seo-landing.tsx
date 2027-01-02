@@ -93,8 +93,8 @@ export function MonitorCta({ heading, body }: { heading: string; body: string })
       <h2 className="text-xl font-semibold">{heading}</h2>
       <p className="muted mt-2">{body}</p>
       <div className="flex flex-wrap gap-3 mt-4">
-        <Link href="/signup" className="btn btn-primary">Start monitoring free</Link>
-        <Link href="/pricing" className="btn btn-ghost">See pricing</Link>
+        <Link prefetch={false} href="/signup" className="btn btn-primary">Start monitoring free</Link>
+        <Link prefetch={false} href="/pricing" className="btn btn-ghost">See pricing</Link>
       </div>
       <p className="muted text-xs mt-3">One monitored domain is free after signup. No credit card required for the free plan.</p>
     </section>
@@ -107,7 +107,7 @@ export function RelatedLinks({ links }: { links: Array<[string, string]> }) {
       <h2 className="text-lg font-semibold">Related free tools</h2>
       <div className="flex flex-wrap gap-2 mt-3 text-sm">
         {links.map(([href, label]) => (
-          <Link key={href} href={href} className="btn btn-ghost text-sm">{label}</Link>
+          <Link prefetch={false} key={href} href={href} className="btn btn-ghost text-sm">{label}</Link>
         ))}
       </div>
     </section>

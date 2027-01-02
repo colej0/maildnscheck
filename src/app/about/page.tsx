@@ -35,14 +35,14 @@ export default function AboutPage() {
       <h2 className="text-2xl font-semibold mt-10">Monitoring</h2>
       <p className="muted mt-3 leading-relaxed">
         With a free account you can monitor one domain with daily checks and email alerts. Paid plans add more domains, more frequent checks,
-        DMARC aggregate (RUA) report summaries, and white-label reports for agencies and MSPs. See <Link href="/pricing" className={linkClass}>pricing</Link> for plan details.
+        DMARC aggregate (RUA) report summaries, and white-label reports for agencies and MSPs. See <Link prefetch={false} href="/pricing" className={linkClass}>pricing</Link> for plan details.
       </p>
 
       <h2 className="text-2xl font-semibold mt-10">Contact</h2>
       <p className="muted mt-3 leading-relaxed">
         Questions, bug reports, and feedback are welcome at{" "}
-        <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>{SUPPORT_EMAIL}</a>. See the <Link href="/contact" className={linkClass}>contact page</Link> or{" "}
-        <Link href="/support" className={linkClass}>support</Link> for common questions.
+        <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>{SUPPORT_EMAIL}</a>. See the <Link prefetch={false} href="/contact" className={linkClass}>contact page</Link> or{" "}
+        <Link prefetch={false} href="/support" className={linkClass}>support</Link> for common questions.
       </p>
     </div>
   );

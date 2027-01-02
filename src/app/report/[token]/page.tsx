@@ -24,7 +24,7 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
         <div className="card p-5 text-center">
           <div className="font-semibold">Monitored by MailDNSCheck</div>
           <p className="muted text-sm mt-1">24/7 DMARC, SPF, blacklist, and SSL monitoring for agencies and in-house teams.</p>
-          <Link href="/signup" className="btn btn-primary mt-4">Start free</Link>
+          <Link prefetch={false} href="/signup" className="btn btn-primary mt-4">Start free</Link>
         </div>
       ) : null}
     </div>

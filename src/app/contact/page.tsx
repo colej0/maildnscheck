@@ -35,9 +35,9 @@ export default function ContactPage() {
       </ul>
 
       <p className="muted mt-8 text-sm">
-        You may find an answer faster on the <Link href="/support" className={linkClass}>support page</Link>, in the{" "}
-        <Link href="/guides" className={linkClass}>setup guides</Link>, or in the <Link href="/errors" className={linkClass}>bounce fixes</Link>.
-        Learn more <Link href="/about" className={linkClass}>about MailDNSCheck</Link>.
+        You may find an answer faster on the <Link prefetch={false} href="/support" className={linkClass}>support page</Link>, in the{" "}
+        <Link prefetch={false} href="/guides" className={linkClass}>setup guides</Link>, or in the <Link prefetch={false} href="/errors" className={linkClass}>bounce fixes</Link>.
+        Learn more <Link prefetch={false} href="/about" className={linkClass}>about MailDNSCheck</Link>.
       </p>
     </div>
   );

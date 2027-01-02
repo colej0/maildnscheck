@@ -1,4 +1,5 @@
 import { MERGED_COMPARE_PATHS, MERGED_GUIDE_PATHS } from "@/lib/seo-redirects";
+import { VERIFIED_COMPARISONS } from "@/content/verified-comparisons";
 export type Faq = { q: string; a: string };
 
 export type GuidePage = {
@@ -32,7 +33,7 @@ export type ComparePage = {
   competitorPrice: string;
   competitorLimit: string;
   summary: string;
-  rows: Array<{ label: string; us: string; them: string }>;
+  rows: Array<{ label: string; us: string; them: string; source?: string }>;
   faqs: Faq[];
 };
 
@@ -162,7 +163,8 @@ export const COMPARES: ComparePage[] = [
 ];
 
 function c(slug: string, competitor: string, competitorPrice: string, competitorLimit: string): ComparePage {
-  return {
+  const verified = VERIFIED_COMPARISONS["maildnscheck-vs-" + slug];
+  const page: ComparePage = {
     slug: `maildnscheck-vs-${slug}`,
     competitor,
     title: `MailDNSCheck vs ${competitor}`,
@@ -183,6 +185,13 @@ function c(slug: string, competitor: string, competitorPrice: string, competitor
       { q: "Do I need a credit card for the free grader?", a: "No. Instant domain checks are public. Monitoring one domain is free after signup." },
     ],
   };
+  if (verified) {
+    page.competitorPrice = verified.price;
+    page.competitorLimit = verified.limit;
+    page.summary = verified.intro + " MailDNSCheck monitors 10 domains for $29/mo, 50 for $79/mo, and 200 for $149/mo, with a free live grader and self-serve Stripe billing.";
+    page.rows = verified.rows;
+  }
+  return page;
 }
 
 export function getGuide(slug: string) {

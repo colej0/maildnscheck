@@ -114,7 +114,7 @@ export default function PrivacyPage() {
       <p className="muted mt-3">
         MailDNSCheck, <a href="https://maildnscheck.com" className={linkClass}>maildnscheck.com</a>. Email{" "}
         <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>{SUPPORT_EMAIL}</a> or visit our{" "}
-        <Link href="/support" className={linkClass}>Support page</Link>. See also our <Link href="/terms" className={linkClass}>Terms of Service</Link>.
+        <Link prefetch={false} href="/support" className={linkClass}>Support page</Link>. See also our <Link prefetch={false} href="/terms" className={linkClass}>Terms of Service</Link>.
       </p>
     </article>
   );

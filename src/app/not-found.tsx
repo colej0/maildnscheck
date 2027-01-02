@@ -16,10 +16,10 @@ export default function NotFound() {
         The page you requested doesn&apos;t exist or has moved. You can run a free domain check or use one of the links below.
       </p>
       <div className="flex flex-wrap gap-3 mt-6">
-        <Link href="/" className="btn btn-primary">Run a free domain check</Link>
-        <Link href="/guides" className="btn btn-ghost">Setup guides</Link>
-        <Link href="/pricing" className="btn btn-ghost">Pricing</Link>
-        <Link href="/support" className="btn btn-ghost">Support</Link>
+        <Link prefetch={false} href="/" className="btn btn-primary">Run a free domain check</Link>
+        <Link prefetch={false} href="/guides" className="btn btn-ghost">Setup guides</Link>
+        <Link prefetch={false} href="/pricing" className="btn btn-ghost">Pricing</Link>
+        <Link prefetch={false} href="/support" className="btn btn-ghost">Support</Link>
       </div>
       <h2 className="text-lg font-semibold mt-12">Free checkers</h2>
       <ul className="mt-3 flex flex-wrap gap-2 text-sm">
@@ -29,7 +29,7 @@ export default function NotFound() {
           ["/dkim-checker", "DKIM checker"],
           ["/blacklist-checker", "Blacklist checker"],
         ].map(([href, label]) => (
-          <li key={href}><Link href={href} className="btn btn-ghost text-sm">{label}</Link></li>
+          <li key={href}><Link prefetch={false} href={href} className="btn btn-ghost text-sm">{label}</Link></li>
         ))}
       </ul>
     </div>

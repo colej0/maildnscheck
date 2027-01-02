@@ -32,14 +32,14 @@ export default function Page() {
       </Section>
       <Section title="How to read your SPF result">
         <p>A healthy record lists every service that sends mail for your domain, stays at or under 10 DNS lookups, and ends with ~all or -all. If the checker reports a permerror, the most common causes are too many lookups or two separate SPF records.</p>
-        <p>To reduce lookups, remove includes for services you no longer use, and avoid ptr. If you need to build a record from scratch, use the <Link href="/spf-generator" className="text-[var(--accent-2)] underline">SPF record generator</Link>.</p>
+        <p>To reduce lookups, remove includes for services you no longer use, and avoid ptr. If you need to build a record from scratch, use the <Link prefetch={false} href="/spf-generator" className="text-[var(--accent-2)] underline">SPF record generator</Link>.</p>
       </Section>
       <Section title="Common SPF problems">
         <ul className="grid gap-2">
-          <li>• <Link href="/errors/spf-permerror-too-many-lookups" className="text-[var(--accent-2)] underline">SPF permerror: too many DNS lookups</Link></li>
-          <li>• <Link href="/errors/multiple-spf-records-fix" className="text-[var(--accent-2)] underline">Multiple SPF records</Link></li>
-          <li>• <Link href="/errors/spf-softfail" className="text-[var(--accent-2)] underline">SPF softfail</Link></li>
-          <li>• <Link href="/errors/550-5-7-1-spf-fail" className="text-[var(--accent-2)] underline">550 5.7.1 SPF fail</Link></li>
+          <li>• <Link prefetch={false} href="/errors/spf-permerror-too-many-lookups" className="text-[var(--accent-2)] underline">SPF permerror: too many DNS lookups</Link></li>
+          <li>• <Link prefetch={false} href="/errors/multiple-spf-records-fix" className="text-[var(--accent-2)] underline">Multiple SPF records</Link></li>
+          <li>• <Link prefetch={false} href="/errors/spf-softfail" className="text-[var(--accent-2)] underline">SPF softfail</Link></li>
+          <li>• <Link prefetch={false} href="/errors/550-5-7-1-spf-fail" className="text-[var(--accent-2)] underline">550 5.7.1 SPF fail</Link></li>
         </ul>
       </Section>
     </ToolLanding>

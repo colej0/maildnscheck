@@ -34,13 +34,13 @@ export default function Page() {
           <div className="text-sm muted">Agency</div>
           <div className="text-3xl font-semibold mt-1">$79<span className="text-base muted">/mo</span></div>
           <p className="muted mt-2">50 client domains, 15-minute critical checks, 1-year history, and white-label shareable reports.</p>
-          <Link href="/pricing" className="btn btn-primary mt-4 text-sm">See Agency plan</Link>
+          <Link prefetch={false} href="/pricing" className="btn btn-primary mt-4 text-sm">See Agency plan</Link>
         </div>
         <div className="card p-6">
           <div className="text-sm muted">MSP</div>
           <div className="text-3xl font-semibold mt-1">$149<span className="text-base muted">/mo</span></div>
           <p className="muted mt-2">200 domains, 15-minute critical checks, 2-year history, white-label reports, and REST API access.</p>
-          <Link href="/pricing" className="btn btn-ghost mt-4 text-sm">See MSP plan</Link>
+          <Link prefetch={false} href="/pricing" className="btn btn-ghost mt-4 text-sm">See MSP plan</Link>
         </div>
       </section>
 
@@ -75,9 +75,9 @@ export default function Page() {
       <section className="mt-12 max-w-3xl">
         <h2 className="text-2xl font-semibold">Comparing tools?</h2>
         <div className="flex flex-wrap gap-2 mt-3">
-          <Link href="/vs/mxtoolbox" className="btn btn-ghost text-sm">MailDNSCheck vs MxToolbox</Link>
-          <Link href="/vs/easydmarc" className="btn btn-ghost text-sm">MailDNSCheck vs EasyDMARC</Link>
-          <Link href="/vs/dmarcian" className="btn btn-ghost text-sm">MailDNSCheck vs dmarcian</Link>
+          <Link prefetch={false} href="/vs/mxtoolbox" className="btn btn-ghost text-sm">MailDNSCheck vs MxToolbox</Link>
+          <Link prefetch={false} href="/vs/easydmarc" className="btn btn-ghost text-sm">MailDNSCheck vs EasyDMARC</Link>
+          <Link prefetch={false} href="/vs/dmarcian" className="btn btn-ghost text-sm">MailDNSCheck vs dmarcian</Link>
         </div>
       </section>
 
