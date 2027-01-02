@@ -24,9 +24,9 @@ export type FixGuideContent = {
   related: Array<[string, string]>;
 };
 
-function RecordTable({ records }: { records: FixGuideRecord[] }) {
+function RecordTable({ records, label }: { records: FixGuideRecord[]; label: string }) {
   return (
-    <div className="card overflow-x-auto mt-3">
+    <div tabIndex={0} role="region" aria-label={label} className="card overflow-x-auto mt-3">
       <table className="w-full text-sm">
         <thead className="text-left muted">
           <tr>
@@ -72,7 +72,7 @@ export function FixGuide({ guide }: { guide: FixGuideContent }) {
       {guide.records?.length ? (
         <section className="mt-10">
           <h2 className="text-2xl font-semibold">{guide.recordsHeading ?? "Copy-paste DNS records"}</h2>
-          <RecordTable records={guide.records} />
+          <RecordTable records={guide.records} label={guide.recordsHeading ?? "Copy-paste DNS records"} />
         </section>
       ) : null}
 
@@ -82,7 +82,7 @@ export function FixGuide({ guide }: { guide: FixGuideContent }) {
           <li key={step.title} className="card p-4">
             <div className="font-medium"><span className="muted mr-2">{index + 1}.</span>{step.title}</div>
             <p className="muted text-sm mt-2">{step.body}</p>
-            {step.records?.length ? <RecordTable records={step.records} /> : null}
+            {step.records?.length ? <RecordTable records={step.records} label={"Step " + (index + 1) + " DNS records: " + step.title} /> : null}
           </li>
         ))}
       </ol>

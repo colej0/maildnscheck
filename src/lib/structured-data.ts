@@ -21,7 +21,8 @@ import { dmarcianVs, easyDmarcVs, mxtoolboxVs } from "@/content/vs-pages";
 import type { FixGuideContent } from "@/components/fix-guide";
 import type { Faq } from "@/components/seo-landing";
 import type { VsPage } from "@/components/vs-landing";
-import { GUIDES_UPDATED_ISO } from "@/lib/site-dates";
+import { guideUpdated } from "@/lib/site-dates";
+import { pricingFaqs } from "@/content/pricing-faqs";
 
 type Json = Record<string, unknown>;
 
@@ -47,6 +48,7 @@ function organization(): Json {
     "@id": ORG_ID(),
     name: "MailDNSCheck",
     url: `${base()}/`,
+    logo: absoluteUrl("/logo.png"),
     description:
       "MailDNSCheck is a free email deliverability grader and multi-domain DMARC, SPF, DKIM, blacklist, and SSL monitor, built by an independent developer.",
     email: SUPPORT_EMAIL,
@@ -202,7 +204,7 @@ function fixGuideNodes(guide: FixGuideContent): Json[] {
       "@type": "HowTo",
       name: guide.title,
       url: absoluteUrl(guide.path),
-      dateModified: GUIDES_UPDATED_ISO,
+      dateModified: guideUpdated(guide.path),
       step: guide.steps.map((step, index) => ({
         "@type": "HowToStep",
         position: index + 1,
@@ -242,7 +244,7 @@ export function structuredDataForPath(rawPath: string | null | undefined): Json 
       description: "Multi-domain email deliverability, DMARC, and DNS health monitor.",
     });
   } else if (path === "/pricing") {
-    graph.push(pricingOffers(), breadcrumb([["Pricing", "/pricing"]]));
+    graph.push(pricingOffers(), faqJsonLd(pricingFaqs), breadcrumb([["Pricing", "/pricing"]]));
   } else if (TOOL_PAGES[path]) {
     const tool = TOOL_PAGES[path];
     graph.push(webApp(tool.name, path), faqJsonLd(tool.faqs), breadcrumb([[tool.crumb, path]]));
@@ -266,7 +268,7 @@ export function structuredDataForPath(rawPath: string | null | undefined): Json 
         "@type": "HowTo",
         name: guide.title,
         url: absoluteUrl(path),
-        dateModified: GUIDES_UPDATED_ISO,
+        dateModified: guideUpdated(path),
         step: guide.steps.map((text, index) => ({ "@type": "HowToStep", position: index + 1, text })),
       },
       faqJsonLd(guide.faqs),

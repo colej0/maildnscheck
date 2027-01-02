@@ -38,9 +38,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </ol>
       <div className="card p-4 mt-6">
         <div className="text-sm muted">Typical SPF include</div>
-        <pre className="mono mt-2">v=spf1 {guide.spfInclude} ~all</pre>
+        <pre tabIndex={0} role="region" aria-label="SPF record example" className="mono mt-2">v=spf1 {guide.spfInclude} ~all</pre>
         <div className="text-sm muted mt-4">Common DKIM selector</div>
-        <pre className="mono mt-2">{guide.dkimSelector}._domainkey.yourdomain.com</pre>
+        <pre tabIndex={0} role="region" aria-label="DKIM record host example" className="mono mt-2">{guide.dkimSelector}._domainkey.yourdomain.com</pre>
       </div>
       <h2 className="text-2xl font-semibold mt-10">FAQ</h2>
       <div className="grid gap-3 mt-4">

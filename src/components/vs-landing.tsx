@@ -25,11 +25,11 @@ export function VsLanding({ page }: { page: VsPage }) {
       <p className="muted text-lg mt-4 max-w-3xl">{page.summary}</p>
       <div className="mt-8 max-w-2xl"><DomainGrader cta="Grade a domain free" toolPath={page.path} /></div>
 
-      <div className="card overflow-x-auto mt-10">
+      <div tabIndex={0} role="region" aria-label={"MailDNSCheck and " + page.competitor + " comparison"} className="card overflow-x-auto mt-10">
         <table className="w-full text-sm">
           <thead className="bg-[#0b1626] text-left">
             <tr>
-              <th className="p-3"> </th>
+              <th className="p-3" scope="col"><span className="sr-only">Feature</span></th>
               <th className="p-3">MailDNSCheck</th>
               <th className="p-3">{page.competitor}</th>
             </tr>

@@ -46,10 +46,10 @@ export default function Page() {
 
       <section className="mt-12">
         <h2 className="text-2xl font-semibold">Flat-rate plans for client portfolios</h2>
-        <div className="card overflow-x-auto mt-4">
+        <div tabIndex={0} role="region" aria-label="Agency plan comparison" className="card overflow-x-auto mt-4">
           <table className="w-full text-sm">
             <thead className="bg-[#0b1626] text-left">
-              <tr><th className="p-3"> </th><th className="p-3">Starter</th><th className="p-3">Agency</th><th className="p-3">MSP</th></tr>
+              <tr><th className="p-3" scope="col"><span className="sr-only">Feature</span></th><th className="p-3">Starter</th><th className="p-3">Agency</th><th className="p-3">MSP</th></tr>
             </thead>
             <tbody>
               {rows.map(([label, s, a, m]) => (

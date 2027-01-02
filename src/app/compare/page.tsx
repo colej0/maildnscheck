@@ -5,7 +5,7 @@ import { compareHref } from "@/lib/seo-redirects";
 
 export const metadata = pageMetadata(
   "MailDNSCheck comparisons",
-  "Compare MailDNSCheck with EasyDMARC, MxToolbox, dmarcian, PowerDMARC, and other DMARC and email deliverability tools on pricing, domain limits, and monitoring features.",
+  "Compare MailDNSCheck with EasyDMARC, MxToolbox, dmarcian, and other DMARC tools on pricing, domain limits, and monitoring.",
   "/compare",
 );
 

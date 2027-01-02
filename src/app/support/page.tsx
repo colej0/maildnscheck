@@ -76,7 +76,7 @@ export default function SupportPage() {
           <Link href="/app/settings#api-keys" className={linkClass}>Settings</Link>, then send it as a Bearer token.
           Keys are shown once and stored only as a SHA-256 hash; revoke a key anytime from Settings.
         </p>
-        <pre className="mono text-xs overflow-x-auto whitespace-pre">{`curl -H "Authorization: Bearer mdc_live_YOUR_API_KEY" \\
+        <pre tabIndex={0} role="region" aria-label="REST API example request" className="mono text-xs overflow-x-auto whitespace-pre">{`curl -H "Authorization: Bearer mdc_live_YOUR_API_KEY" \\
   "https://maildnscheck.com/api/v1/check?domain=example.com&selector=google"`}</pre>
         <ul className="grid gap-1 muted">
           <li><span className="mono">domain</span> (required): the domain to check, for example <span className="mono">example.com</span>.</li>

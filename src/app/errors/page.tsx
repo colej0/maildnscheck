@@ -4,7 +4,7 @@ import { ERRORS } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "SMTP bounce and authentication error fixes",
-  "Fixes for common SMTP bounces and authentication errors, including Gmail 550 5.7.26, Outlook 550 5.7.515, SPF permerror, DKIM failures, and DMARC alignment problems.",
+  "Fix Gmail 550 5.7.26, Outlook 550 5.7.515, SPF permerror, DKIM failures, DMARC alignment problems, and other SMTP bounces.",
   "/errors",
 );
 

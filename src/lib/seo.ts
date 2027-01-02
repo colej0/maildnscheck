@@ -174,8 +174,8 @@ function c(slug: string, competitor: string, competitorPrice: string, competitor
       { label: "Entry paid plan", us: "$29/mo for 10 domains", them: `${competitorPrice} (${competitorLimit})` },
       { label: "Free live grader", us: "Unlimited ad-hoc checks", them: "Varies; often gated" },
       { label: "DMARC RUA reports", us: "Included from Starter", them: "Usually paid" },
-      { label: "Blacklist + SSL checks", us: "Included on every plan", them: "Often a separate product" },
-      { label: "Cancellation", us: "Self-serve Stripe portal", them: "Often support-ticket friction" },
+      { label: "Blacklist + SSL checks", us: "Included on every plan", them: "Not verified; check with the vendor" },
+      { label: "Cancellation", us: "Self-serve Stripe portal", them: "Not verified; check the vendor terms" },
     ],
     faqs: [
       { q: `Is MailDNSCheck a full replacement for ${competitor}?`, a: `MailDNSCheck covers live SPF/DKIM/DMARC grading, multi-domain monitoring, DNS drift alerts, blacklist checks, and DMARC RUA summaries. If you need a vendor-specific forensic workflow, compare feature by feature.` },

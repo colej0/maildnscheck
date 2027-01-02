@@ -1,28 +1,26 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { DomainGrader } from "@/components/domain-grader";
-import { PricingTable } from "@/components/pricing-table";
+import { SessionPricingTable } from "@/components/header-account";
 import { isStripeConfigured } from "@/lib/env";
 import { pageMetadata } from "@/components/seo-landing";
-import { readSession } from "@/lib/auth";
 
 export const metadata: Metadata = {
   ...pageMetadata(
-    "MailDNSCheck — DMARC, SPF, DKIM & DNS Health Monitor",
+    "MailDNSCheck — SPF, DKIM & DMARC Checker",
     "Free email deliverability grader plus 24/7 multi-domain DMARC, SPF, DKIM, blacklist, and SSL monitoring.",
     "/",
   ),
-  title: { absolute: "MailDNSCheck — DMARC, SPF, DKIM & DNS Health Monitor" },
+  title: { absolute: "MailDNSCheck — SPF, DKIM & DMARC Checker" },
 };
 
 export default async function HomePage() {
-  const session = await readSession();
   return (
     <div>
       <section className="container-dg pt-16 pb-12">
         <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Gmail, Yahoo, and Outlook now enforce authentication</p>
         <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mt-3 max-w-3xl">
-          Know if your mail will land — before customers stop receiving it.
+          Free SPF, DKIM &amp; DMARC checker
         </h1>
         <p className="muted text-lg mt-4 max-w-2xl">
           Grade any domain in seconds. MailDNSCheck checks SPF lookups, DMARC policy, DKIM selectors, blacklists, MTA-STS, BIMI, and TLS expiry, then gives you copy-paste DNS fixes.
@@ -84,7 +82,7 @@ export default async function HomePage() {
           <a href="https://easydmarc.com/pricing/businesses" rel="nofollow noopener" target="_blank" className="underline underline-offset-4">EasyDMARC&apos;s pricing page</a>{" "}
           lists DMARC Plus at $44.99/mo for 2 domains (as of December 31, 2026).
         </p>
-        <PricingTable loggedIn={Boolean(session)} stripeReady={isStripeConfigured()} />
+        <SessionPricingTable stripeReady={isStripeConfigured()} />
       </section>
     </div>
   );

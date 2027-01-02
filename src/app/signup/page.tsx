@@ -4,6 +4,8 @@ import { AuthForm } from "@/components/auth-form";
 import { pageMetadata } from "@/components/seo-landing";
 import { PLANS } from "@/lib/plans";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = pageMetadata(
   "Sign up",
   "Create a free MailDNSCheck account to monitor one domain with daily SPF, DKIM, DMARC, blacklist, and SSL checks and email alerts. No credit card required.",

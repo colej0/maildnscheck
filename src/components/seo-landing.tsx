@@ -1,9 +1,40 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { absoluteUrl } from "@/lib/structured-data";
+import { socialImage } from "@/lib/social";
 import { DomainGrader } from "@/components/domain-grader";
 
 export type Faq = { q: string; a: string };
+
+function shortenDescription(description: string): string {
+  if (description.length <= 160) return description;
+  const sentences = description.match(/[^.!?]+(?:[.!?]+|$)\s*/g) ?? [description];
+  let result = "";
+  for (const sentence of sentences) {
+    if ((result + sentence).trim().length > 160) break;
+    result += sentence;
+  }
+  if (result.trim().length >= 60) return result.trim();
+  const cut = description.slice(0, 159);
+  const boundary = cut.lastIndexOf(" ");
+  return cut.slice(0, boundary > 0 ? boundary : 159).replace(/[\s,;:—–-]+$/, "") + ".";
+}
+
+const SHORT_TITLES: Record<string, string> = {
+  "/guides/google-workspace-dmarc": "Google Workspace SPF, DKIM & DMARC Setup",
+  "/guides/microsoft-365-dmarc": "Microsoft 365 SPF, DKIM & DMARC Setup",
+  "/guides/shopify-email-dmarc": "Shopify SPF, DKIM & DMARC Setup",
+  "/guides/fix-spf-permerror": "Fix SPF PermError and DNS Lookup Limits",
+  "/guides/dmarc-quarantine-to-reject": "Move DMARC to Quarantine and Reject",
+  "/for/agencies": "Email DNS Monitoring for Agencies and MSPs",
+  "/errors/550-5-7-26-gmail-unauthenticated": "Fix Gmail 550 5.7.26 Unauthenticated Email",
+  "/errors/550-5-7-515-outlook-dmarc-required": "Fix Outlook 550 5.7.515 DMARC Required",
+  "/guides/dmarc-spf-dkim-convertkit": "Kit (ConvertKit) SPF, DKIM & DMARC Guide",
+  "/guides/dmarc-spf-dkim-campaign-monitor": "Campaign Monitor SPF, DKIM & DMARC Guide",
+  "/guides/dmarc-spf-dkim-constant-contact": "Constant Contact SPF, DKIM & DMARC Guide",
+  "/errors/ptr-record-missing": "Fix Missing Reverse DNS PTR Record",
+  "/errors/dmarc-rua-not-received": "Fix Missing DMARC Aggregate Reports",
+};
 
 export function pageMetadata(
   title: string,
@@ -12,13 +43,18 @@ export function pageMetadata(
   options: { index?: boolean } = {},
 ): Metadata {
   const url = absoluteUrl(path);
-  const fullTitle = `${title} · MailDNSCheck`;
+  const displayTitle = SHORT_TITLES[path] ?? title;
+  const branded = displayTitle + " · MailDNSCheck";
+  const useBrandSuffix = !/\bMailDNSCheck\b/i.test(displayTitle) && branded.length <= 60;
+  const fullTitle = useBrandSuffix ? branded : displayTitle;
+  const metaDescription = shortenDescription(description);
+  const image = socialImage();
   return {
-    title,
-    description,
+    title: useBrandSuffix ? displayTitle : { absolute: displayTitle },
+    description: metaDescription,
     alternates: { canonical: url },
-    openGraph: { title: fullTitle, description, url, type: "website", siteName: "MailDNSCheck" },
-    twitter: { card: "summary", title: fullTitle, description },
+    openGraph: { title: fullTitle, description: metaDescription, url, type: "website", siteName: "MailDNSCheck", images: [image] },
+    twitter: { card: "summary_large_image", title: fullTitle, description: metaDescription, images: [image] },
     ...(options.index === false ? { robots: { index: false, follow: true } } : {}),
   };
 }

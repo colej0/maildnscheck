@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { allSeoPaths } from "@/lib/seo";
 import { appUrl } from "@/lib/env";
+import { guideUpdated } from "@/lib/site-dates";
 
 // Content last-modified dates (YYYY-MM-DD), based on the last commit that changed
 // each page's content. Update a page's date when its content changes.
 const STATIC_PATHS: Array<[path: string, lastModified: string, priority: number]> = [
-  ["/", "2026-12-31", 1],
-  ["/pricing", "2026-12-30", 0.8],
+  ["/", "2027-01-02", 1],
+  ["/pricing", "2027-01-02", 0.8],
   ["/support", "2026-12-27", 0.5],
   ["/about", "2026-12-31", 0.5],
   ["/contact", "2026-12-31", 0.5],
@@ -15,11 +16,11 @@ const STATIC_PATHS: Array<[path: string, lastModified: string, priority: number]
   ["/guides", "2026-12-31", 0.7],
   ["/errors", "2026-12-31", 0.7],
   ["/compare", "2026-12-31", 0.7],
-  ["/guides/google-workspace-dmarc", "2026-12-31", 0.7],
-  ["/guides/microsoft-365-dmarc", "2026-12-31", 0.7],
-  ["/guides/shopify-email-dmarc", "2026-12-31", 0.7],
-  ["/guides/fix-spf-permerror", "2026-12-31", 0.7],
-  ["/guides/dmarc-quarantine-to-reject", "2026-12-31", 0.7],
+  ["/guides/google-workspace-dmarc", guideUpdated("/guides/google-workspace-dmarc")!, 0.7],
+  ["/guides/microsoft-365-dmarc", guideUpdated("/guides/microsoft-365-dmarc")!, 0.7],
+  ["/guides/shopify-email-dmarc", guideUpdated("/guides/shopify-email-dmarc")!, 0.7],
+  ["/guides/fix-spf-permerror", guideUpdated("/guides/fix-spf-permerror")!, 0.7],
+  ["/guides/dmarc-quarantine-to-reject", guideUpdated("/guides/dmarc-quarantine-to-reject")!, 0.7],
   ["/spf-checker", "2026-12-31", 0.8],
   ["/dmarc-checker", "2026-12-31", 0.8],
   ["/dkim-checker", "2026-12-31", 0.8],
@@ -46,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...allSeoPaths().map((path) => ({
       url: url(path),
-      lastModified: PROGRAMMATIC_LAST_MODIFIED,
+      lastModified: guideUpdated(path) ?? (path.startsWith("/compare/") ? "2027-01-02" : PROGRAMMATIC_LAST_MODIFIED),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),

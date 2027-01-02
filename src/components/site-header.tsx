@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { readSession } from "@/lib/auth";
+import { HeaderAccount } from "@/components/header-account";
 
-export async function SiteHeader() {
-  const session = await readSession();
+export function SiteHeader() {
   return (
     <header className="border-b border-[var(--line)] bg-[#08111c]/90 backdrop-blur sticky top-0 z-20">
       <div className="container-dg flex items-center justify-between py-4 gap-4">
@@ -27,14 +26,7 @@ export async function SiteHeader() {
           >
             Add to Chrome
           </a>
-          {session ? (
-            <Link href="/app" className="btn btn-primary text-sm">Dashboard</Link>
-          ) : (
-            <>
-              <Link href="/login" className="btn btn-ghost text-sm">Log in</Link>
-              <Link href="/signup" className="btn btn-primary text-sm">Monitor free</Link>
-            </>
-          )}
+          <HeaderAccount />
         </div>
       </div>
     </header>

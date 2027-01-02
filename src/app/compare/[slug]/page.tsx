@@ -24,7 +24,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
       <h1 className="text-4xl font-semibold">{page.title}</h1>
       <p className="muted mt-4 max-w-3xl">{page.summary}</p>
       <div className="mt-6 max-w-2xl"><DomainGrader cta="Grade a domain free" /></div>
-      <div className="card overflow-hidden mt-10">
+      <div tabIndex={0} role="region" aria-label={"MailDNSCheck and " + page.competitor + " comparison"} className="card overflow-x-auto mt-10">
         <table className="w-full text-sm">
           <thead className="bg-[#0b1626] text-left">
             <tr>

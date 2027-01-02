@@ -2,6 +2,8 @@ import { pageMetadata } from "@/components/seo-landing";
 import { Suspense } from "react";
 import { AuthForm } from "@/components/auth-form";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = pageMetadata(
   "Log in",
   "Log in to your MailDNSCheck dashboard to manage monitored domains, review DMARC reports, and update alert settings.",

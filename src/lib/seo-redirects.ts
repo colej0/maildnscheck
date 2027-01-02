@@ -12,6 +12,7 @@ export const MERGED_GUIDE_PATHS: Record<string, string> = {
 export const MERGED_COMPARE_PATHS: Record<string, string> = {
   "maildnscheck-vs-easydmarc": "/vs/easydmarc",
   "maildnscheck-vs-mxtoolbox": "/vs/mxtoolbox",
+  "maildnscheck-vs-dmarcian": "/vs/dmarcian",
 };
 
 export function guideHref(slug: string) {

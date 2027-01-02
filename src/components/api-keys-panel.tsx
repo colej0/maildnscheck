@@ -124,7 +124,7 @@ export function ApiKeysPanel({ plan }: { plan: string }) {
       {message ? <p className="text-sm muted">{message}</p> : null}
 
       {keys.length > 0 ? (
-        <div className="overflow-x-auto">
+        <div tabIndex={0} role="region" aria-label="API keys" className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left muted">
               <tr>
@@ -132,7 +132,7 @@ export function ApiKeysPanel({ plan }: { plan: string }) {
                 <th className="py-2 pr-3">Key</th>
                 <th className="py-2 pr-3">Created</th>
                 <th className="py-2 pr-3">Last used</th>
-                <th className="py-2"></th>
+                <th className="py-2" scope="col"><span className="sr-only">Actions</span></th>
               </tr>
             </thead>
             <tbody>
@@ -157,7 +157,7 @@ export function ApiKeysPanel({ plan }: { plan: string }) {
       {isMsp ? (
         <div>
           <div className="text-sm font-semibold">Example request</div>
-          <pre className="mono text-xs mt-2 overflow-x-auto whitespace-pre">{curl}</pre>
+          <pre tabIndex={0} role="region" aria-label="API key example request" className="mono text-xs mt-2 overflow-x-auto whitespace-pre">{curl}</pre>
           <p className="muted text-xs mt-2">
             Optional <span className="mono">&amp;selector=</span> checks a specific DKIM selector. See <Link href="/support#rest-api" className="underline underline-offset-4">REST API docs</Link>.
           </p>

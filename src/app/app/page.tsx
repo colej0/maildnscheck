@@ -37,7 +37,7 @@ export default async function DashboardPage() {
         </div>
       </div>
       <AddDomainForm remaining={Math.max(0, limit - domains.length)} />
-      <div className="card overflow-x-auto">
+      <div tabIndex={0} role="region" aria-label="Monitored domains" className="card overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-left muted">
             <tr>
