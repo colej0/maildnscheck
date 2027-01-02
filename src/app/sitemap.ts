@@ -26,7 +26,7 @@ const STATIC_PATHS: Array<[path: string, lastModified: string, priority: number]
   ["/dkim-checker", "2026-12-31", 0.8],
   ["/blacklist-checker", "2026-12-31", 0.8],
   ["/spf-generator", "2026-12-23", 0.8],
-  ["/dmarc-generator", "2026-12-23", 0.8],
+  ["/dmarc-generator", "2027-01-02", 0.8],
   ["/for/agencies", "2026-12-27", 0.7],
   ["/vs/mxtoolbox", "2026-12-31", 0.7],
   ["/vs/easydmarc", "2026-12-31", 0.7],

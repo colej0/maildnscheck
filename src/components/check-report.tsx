@@ -68,6 +68,12 @@ export function CheckReport({
         </div>
       ) : null}
 
+      {result.requestedDomain && result.requestedDomain !== result.domain ? (
+        <p className="card p-4 text-sm muted break-words">
+          DMARC discovery started at {result.requestedDomain}. SPF, DKIM, MX, and the other mail checks show the records for {result.domain}, where a website&apos;s email is usually configured. Monitoring also uses {result.domain}.
+        </p>
+      ) : null}
+
       <section className="grid md:grid-cols-4 gap-3">
         <Stat label="DMARC" value={dmarcSummary(result.dmarc)} />
         <Stat label="SPF lookups" value={`${result.spf.lookupCount}/10`} />

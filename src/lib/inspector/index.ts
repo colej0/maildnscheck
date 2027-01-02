@@ -5,14 +5,14 @@ import { inspectDmarc } from "./dmarc";
 import { inspectDnsbl } from "./dnsbl";
 import { generateFixes } from "./fixes";
 import { inspectMx } from "./mx";
-import { normalizeDomain } from "./normalize";
+import { normalizeDmarcDomain, normalizeDomain } from "./normalize";
 import { collectIssues, gradeForScore, scoreFromIssues } from "./score";
 import { inspectSpf } from "./spf";
 import { inspectTls } from "./tls";
 import type { InspectOptions, InspectionResult } from "./types";
 
 export * from "./types";
-export { normalizeDomain } from "./normalize";
+export { normalizeDmarcDomain, normalizeDomain } from "./normalize";
 export { parseDmarcRecord } from "./dmarc";
 export { inspectSpf, parseSpfMechanisms } from "./spf";
 export { generateFixes } from "./fixes";
@@ -26,12 +26,13 @@ export async function inspectDomain(input: string, options: InspectOptions = {})
     throw new Error("Enter a valid domain such as example.com");
   }
 
+  const dmarcDomain = normalizeDmarcDomain(input) ?? domain;
   const started = Date.now();
   const resolver = options.resolver ?? createNodeResolver();
 
   const [spf, dmarc, dkim, mx, ns, caa, mtaSts, bimi, tls] = await Promise.all([
     inspectSpf(domain, resolver),
-    inspectDmarc(domain, resolver),
+    inspectDmarc(dmarcDomain, resolver),
     inspectDkim(domain, resolver, options.customSelector),
     inspectMx(domain, resolver),
     resolver.resolveNs(domain),
@@ -59,7 +60,12 @@ export async function inspectDomain(input: string, options: InspectOptions = {})
       ? { checkedIps: mxIps, hits: [], listed: false, listsChecked: [] }
       : await inspectDnsbl(mxIps);
 
-  const partial = { domain, spf, dmarc, dkim, mx, ns, caa, mtaSts, bimi, dnsbl, tls };
+  if (dmarcDomain !== domain) dmarc.checkedDomain = dmarcDomain;
+  const partial = {
+    domain,
+    ...(dmarcDomain !== domain ? { requestedDomain: dmarcDomain } : {}),
+    spf, dmarc, dkim, mx, ns, caa, mtaSts, bimi, dnsbl, tls,
+  };
   const issues = collectIssues(partial);
   const score = scoreFromIssues(issues);
   const fixes = generateFixes(partial);

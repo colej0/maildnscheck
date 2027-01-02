@@ -178,10 +178,10 @@ export const dmarcQuarantineGuide: FixGuideContent = {
   ],
   steps: [
     { title: "Start at p=none with reporting", body: "If you have no DMARC record, publish the monitor record above. Make sure aggregate reports (rua) go to a mailbox or service you actually read. These examples omit fo because receivers ignore it unless ruf is also present, and aggregate reports requested by rua are enough to decide when to enforce DMARC." },
-    { title: "Inventory every legitimate sender", body: "Use two to four weeks of aggregate reports to list every source sending as your domain: mailbox provider, marketing platform, CRM, billing, helpdesk, and website forms." },
+    { title: "Inventory every legitimate sender", body: "Use at least a month of aggregate reports to list every source sending as your domain: mailbox provider, marketing platform, CRM, billing, helpdesk, and website forms." },
     { title: "Fix alignment for each sender", body: "Each legitimate source must pass SPF or DKIM with a domain that aligns with your From domain. Turn on custom DKIM for third-party senders, and fix SPF PermErrors." },
-    { title: "Move to quarantine gradually", body: "Change p=none to p=quarantine. Optionally start with t=y, which asks receivers under RFC 9989 to test the policy without applying full quarantine, then remove t=y. Watch reports and support tickets for legitimate mail being filtered." },
-    { title: "Move to reject", body: "When full quarantine shows no legitimate failures for a couple of weeks, change the policy to p=reject. Failing mail is then refused by receivers." },
+    { title: "Move to quarantine gradually", body: "After at least a month at p=none, change p=none to p=quarantine and stay there for at least another month. Optionally start with t=y, which asks receivers under RFC 9989 to test the policy without applying full quarantine, then remove t=y. Watch reports and support tickets for legitimate mail being filtered." },
+    { title: "Move to reject", body: "Stay at full quarantine for at least a month. If aggregate reports show no legitimate failures after that period, you can change the policy to p=reject, provided you sign your mail with DKIM. If users of this domain post to Internet mailing lists, RFC 9989 section 7.4 recommends against p=reject; see the caution above and consider staying at p=quarantine." },
     { title: "Handle subdomains", body: "Use sp= to set a policy for subdomains, np= for non-existent subdomains, or publish DMARC on subdomains that send mail. Park unused domains at p=reject." },
     { title: "Keep monitoring", body: "New vendors and DNS edits can break alignment later. Monitor DMARC continuously and review reports after any change to your sending stack." },
   ],
@@ -197,7 +197,7 @@ export const dmarcQuarantineGuide: FixGuideContent = {
   ],
   faqs: [
     { q: "What is the difference between p=none, p=quarantine, and p=reject?", a: "p=none asks receivers not to take any specific action on failing mail. Receivers send aggregate reports only if the record includes rua, at any policy level. p=quarantine asks receivers to treat failing mail as suspicious, usually sending it to spam. p=reject asks receivers to refuse failing mail." },
-    { q: "How long should I stay at p=none?", a: "Long enough to collect reports covering all your sending sources, often two to four weeks, and until legitimate sources pass aligned SPF or DKIM." },
+    { q: "How long should I stay at p=none?", a: "Stay at p=none for at least a month, until reports cover all your sending sources and legitimate sources pass aligned SPF or DKIM. Then stay at p=quarantine for at least another month before considering p=reject. RFC 9989 section 7.4 recommends these periods for domains whose users post to mailing lists, and recommends that those domains not publish p=reject." },
     { q: "What does pct do in DMARC?", a: "pct was used under RFC 7489 to apply quarantine or reject to a percentage of failing messages. RFC 9989 (May 2026) removed it. Existing records with pct are still accepted, but the tag is deprecated; use t=y to test a policy." },
     { q: "Will p=reject block forwarded email?", a: "Forwarding often breaks SPF, but aligned DKIM survives most forwarding, which is why DKIM alignment matters before enforcing." },
   ],

@@ -57,7 +57,7 @@ export async function GET(request: Request) {
     .catch(() => undefined);
 
   try {
-    const result = await inspectDomain(domain, { customSelector: selector });
+    const result = await inspectDomain(rawDomain, { customSelector: selector });
     return NextResponse.json(
       {
         domain: result.domain,

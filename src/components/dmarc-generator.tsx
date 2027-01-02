@@ -20,7 +20,6 @@ export function DmarcGenerator() {
   const [domain, setDomain] = useState("");
   const [policy, setPolicy] = useState<Policy>("none");
   const [sp, setSp] = useState<"" | Policy>("");
-  const [pct, setPct] = useState("100");
   const [rua, setRua] = useState("");
   const [ruf, setRuf] = useState("");
   const [adkim, setAdkim] = useState<Align>("r");
@@ -29,8 +28,6 @@ export function DmarcGenerator() {
   const { record, host, warnings } = useMemo(() => {
     const parts = ["v=DMARC1", `p=${policy}`];
     if (sp) parts.push(`sp=${sp}`);
-    const pctNum = Number(pct);
-    if (pct.trim() !== "" && pctNum !== 100) parts.push(`pct=${Math.max(0, Math.min(100, Math.round(pctNum) || 0))}`);
     const ruaList = rua.split(/[,\s]+/).map(cleanEmail).filter(Boolean);
     const rufList = ruf.split(/[,\s]+/).map(cleanEmail).filter(Boolean);
     if (ruaList.length) parts.push(`rua=${ruaList.map((e) => `mailto:${e}`).join(",")}`);
@@ -40,10 +37,9 @@ export function DmarcGenerator() {
     const warnings: string[] = [];
     if (!ruaList.length) warnings.push("No rua address: you will not receive aggregate reports, which are how you see who sends mail for your domain.");
     for (const e of [...ruaList, ...rufList]) if (!EMAIL_RE.test(e)) warnings.push(`"${e}" does not look like an email address.`);
-    if (policy !== "none" && pct.trim() !== "" && pctNum < 100) warnings.push("pct=" + pctNum + " is deprecated under RFC 9989. Omit pct from new records and use t=y to test a policy.");
     const d = cleanDomain(domain);
     return { record: parts.join("; "), host: `_dmarc.${d || "yourdomain.com"}`, warnings };
-  }, [domain, policy, sp, pct, rua, ruf, adkim, aspf]);
+  }, [domain, policy, sp, rua, ruf, adkim, aspf]);
 
   const select = "input";
 
@@ -73,10 +69,6 @@ export function DmarcGenerator() {
             <option value="quarantine">quarantine</option>
             <option value="reject">reject</option>
           </select>
-        </label>
-        <label className="grid gap-1 text-sm">
-          <span className="font-medium">Legacy percentage (pct, deprecated; leave at 100 to omit it)</span>
-          <input className="input" type="number" min={0} max={100} value={pct} onChange={(e) => setPct(e.target.value)} />
         </label>
         <label className="grid gap-1 text-sm">
           <span className="font-medium">Aggregate report address (rua)</span>

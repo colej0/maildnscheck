@@ -43,6 +43,7 @@ export type SpfResult = {
 };
 
 export type DmarcResult = {
+  checkedDomain?: string;
   present: boolean;
   record: string | null;
   valid: boolean;
@@ -162,6 +163,7 @@ export type DnsFix = {
 
 export type InspectionResult = {
   domain: string;
+  requestedDomain?: string;
   checkedAt: string;
   durationMs: number;
   score: number;

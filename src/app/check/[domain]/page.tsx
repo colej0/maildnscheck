@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { CheckReport } from "@/components/check-report";
 import { DomainGrader } from "@/components/domain-grader";
-import { inspectDomain, normalizeDomain } from "@/lib/inspector";
+import { inspectDomain, normalizeDmarcDomain, normalizeDomain } from "@/lib/inspector";
 import { boundedRateLimit, clientIpFromHeaders } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +42,7 @@ export default async function CheckPage({
       </div>
     );
   }
-  const result = await inspectDomain(domain, { customSelector: selector });
+  const result = await inspectDomain(normalizeDmarcDomain(decodeURIComponent(raw)) ?? domain, { customSelector: selector });
   return (
     <div className="check-page container-dg py-10 grid gap-6">
       <DomainGrader placeholder={domain} showSelector cta="Re-check" />

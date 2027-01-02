@@ -104,7 +104,7 @@ export function collectIssues(result: Omit<InspectionResult, "score" | "grade" |
       severity: "critical",
       title: "DMARC record is missing",
       detail: [...(dmarc.discovery?.warnings ?? []), "Google, Yahoo, and Microsoft require a DMARC policy for bulk senders. Without it, spoofed mail is easier and inbox placement suffers."].join(" "),
-      fix: `Publish _dmarc.${domain} with at least p=none and a rua reporting address, then move to quarantine or reject.`,
+      fix: `Publish _dmarc.${dmarc.checkedDomain ?? domain} with at least p=none and a rua reporting address, then move to quarantine or reject.`,
     });
   } else {
 
@@ -113,7 +113,7 @@ export function collectIssues(result: Omit<InspectionResult, "score" | "grade" |
         id: "dmarc-inherited",
         severity: "info",
         title: dmarc.inheritance.description,
-        detail: domain + " has no DMARC record of its own. " + (dmarc.effectivePolicy
+        detail: (dmarc.checkedDomain ?? domain) + " has no DMARC record of its own. " + (dmarc.effectivePolicy
           ? "The applicable policy is " + (dmarc.effectivePolicyTag ?? "p") + "=" + dmarc.effectivePolicy + (dmarc.processing === "fallback" ? " (fallback)." : ".")
           : "Receivers apply no DMARC processing."),
       });

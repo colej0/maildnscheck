@@ -108,6 +108,59 @@ const PROVIDER_SPF: Record<string, string> = {
   godaddy: "v=spf1 include:secureserver.net ~all",
 };
 
+function publicSuffixOrganizationalDomain(domain: string, dmarc: DmarcResult): string | null {
+  if (!dmarc.present || !dmarc.inherited || !dmarc.inheritance) return null;
+  const parent = dmarc.inheritance.domain;
+  // RFC 9989 section 4.10.2: a psd=y record makes the domain directly below it
+  // the Organizational Domain. A top-level domain is also a public suffix.
+  if (dmarc.psd !== "y" && parent.includes(".")) return null;
+  const labels = domain.split(".");
+  const parentLength = parent.split(".").length;
+  if (labels.length <= parentLength || !domain.endsWith("." + parent)) return null;
+  return labels.slice(-(parentLength + 1)).join(".");
+}
+
+function publicSuffixFix(dmarc: DmarcResult, organizationalDomain: string, rua: string): DnsFix {
+  const strengthen = (policy: string | null | undefined): string =>
+    policy === "quarantine" || policy === "reject" ? policy : "quarantine";
+
+  let policy = strengthen(dmarc.effectivePolicy);
+  let sp = dmarc.subdomainPolicy ?? null;
+  let np = dmarc.nonExistentSubdomainPolicy ?? null;
+
+  if (dmarc.processing !== "normal") {
+    policy = "quarantine";
+    sp = null;
+    np = null;
+  } else if (dmarc.effectivePolicyTag === "np") {
+    // The checked hostname does not exist. Give the Organizational Domain
+    // the policy that applies to existing domains under the public suffix.
+    policy = strengthen(dmarc.subdomainPolicy ?? dmarc.policy);
+  }
+
+  const parts = ["v=DMARC1", "p=" + policy];
+  if (sp) parts.push("sp=" + strengthen(sp));
+  if (np) {
+    parts.push("np=" + (dmarc.effectivePolicyTag === "np" ? strengthen(np) : np));
+  }
+  parts.push("rua=mailto:" + rua);
+  if (dmarc.adkim === "s") parts.push("adkim=s");
+  if (dmarc.aspf === "s") parts.push("aspf=s");
+
+  const suffix = dmarc.inheritance!.domain;
+  return {
+    id: "dmarc",
+    title: "Publish a DMARC record for " + organizationalDomain,
+    host: "_dmarc." + organizationalDomain,
+    type: "TXT",
+    value: parts.join("; "),
+    note: "The current policy is inherited from the public suffix or public suffix domain " + suffix +
+      " (" + dmarc.inheritance!.recordName + "), which you normally cannot edit. Publish your own record at _dmarc." +
+      organizationalDomain + ". It will apply to " + organizationalDomain +
+      " and its subdomains. Use a reporting address you control. Start with p=none only if you still need a monitoring window.",
+  };
+}
+
 export function generateFixes(
   result: Pick<InspectionResult, "domain" | "spf" | "dmarc" | "dkim" | "mx" | "mtaSts">,
   ruaAddress?: string,
@@ -141,21 +194,30 @@ export function generateFixes(
   if (!dmarc.present || appliedPolicy === "none" || dmarc.rua.length === 0 || !dmarc.valid) {
     const inherited = Boolean(dmarc.present && dmarc.inherited && dmarc.inheritance);
     const source = dmarc.present ? dmarc.record : dmarc.discovery?.ignoredRecord;
-    const host = inherited && dmarc.inheritance ? dmarc.inheritance.recordName : "_dmarc." + domain;
+    const dmarcDomain = dmarc.checkedDomain ?? domain;
+    const ownDmarcRecord = dmarc.present || Boolean(dmarc.discovery?.ignoredRecord);
+    const host = inherited && dmarc.inheritance
+      ? dmarc.inheritance.recordName
+      : "_dmarc." + (ownDmarcRecord ? dmarcDomain : domain);
     const value = source
       ? repairDmarcRecord(source, rua, dmarc)
       : "v=DMARC1; p=quarantine; rua=mailto:" + rua;
 
-    fixes.push({
-      id: "dmarc",
-      title: dmarc.present ? "Strengthen DMARC and enable reporting" : "Publish a DMARC record",
-      host,
-      type: "TXT",
-      value,
-      note: inherited && dmarc.inheritance
-        ? "This domain inherits DMARC from " + dmarc.inheritance.domain + ". Edit that parent record, which also applies to other domains inheriting it, or publish a separate DMARC record for this domain."
-        : "Start with p=none only if you still need a monitoring window. Google and Yahoo expect a published DMARC record; enforcement is p=quarantine or p=reject.",
-    });
+    const organizationalDomain = publicSuffixOrganizationalDomain(dmarc.checkedDomain ?? domain, dmarc);
+    if (organizationalDomain) {
+      fixes.push(publicSuffixFix(dmarc, organizationalDomain, ruaAddress ?? ("dmarc@" + organizationalDomain)));
+    } else {
+      fixes.push({
+        id: "dmarc",
+        title: dmarc.present ? "Strengthen DMARC and enable reporting" : "Publish a DMARC record",
+        host,
+        type: "TXT",
+        value,
+        note: inherited && dmarc.inheritance
+          ? "This domain inherits DMARC from " + dmarc.inheritance.domain + ". Edit that parent record, which also applies to other domains inheriting it, or publish a separate DMARC record for this domain."
+          : "Start with p=none only if you still need a monitoring window. Google and Yahoo expect a published DMARC record; enforcement is p=quarantine or p=reject.",
+      });
+    }
   }
 
   if (!dkim.found) {

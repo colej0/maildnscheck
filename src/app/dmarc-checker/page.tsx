@@ -14,7 +14,7 @@ export default function Page() {
     <ToolLanding
       eyebrow="Free DMARC tool"
       h1="Free DMARC Record Checker & Policy Analyzer"
-      intro="Enter a domain to look up its _dmarc record and review the policy, subdomain policy, percentage, alignment mode, and reporting addresses in one live scan."
+      intro="Enter a domain to look up its _dmarc record and review the policy, subdomain policy, test mode, alignment mode, and reporting addresses in one live scan."
       path="/dmarc-checker"
       cta="Check DMARC"
       faqs={faqs}

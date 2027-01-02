@@ -5,7 +5,7 @@ import { dmarcGeneratorFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "DMARC Record Generator",
-  "Free interactive DMARC record generator. Choose policy, subdomain policy, percentage, rua/ruf addresses, and alignment, then copy the _dmarc TXT record.",
+  "Free interactive DMARC record generator. Choose policy, subdomain policy, rua/ruf addresses, and alignment, then copy the _dmarc TXT record.",
   "/dmarc-generator",
 );
 
@@ -15,7 +15,7 @@ export default function Page() {
     <article className="container-dg py-14">
       <p className="text-[var(--accent)] text-sm font-semibold tracking-wide uppercase">Free DMARC tool</p>
       <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3 max-w-3xl">DMARC Record Generator</h1>
-      <p className="muted text-lg mt-4 max-w-2xl">Build a valid DMARC TXT record in your browser. Pick the policy, subdomain policy, percentage, reporting addresses, and alignment, then copy the record for _dmarc.yourdomain.com.</p>
+      <p className="muted text-lg mt-4 max-w-2xl">Build a valid DMARC TXT record in your browser. Pick the policy, subdomain policy, reporting addresses, and alignment, then copy the record for _dmarc.yourdomain.com.</p>
       <div className="mt-8"><DmarcGenerator /></div>
       <div className="mt-12 max-w-3xl grid gap-8">
         <Section title="How to use the generator">

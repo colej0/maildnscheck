@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const domain = normalizeDomain(url.searchParams.get("domain") || "");
   if (!domain) return NextResponse.json({ error: "Enter a valid domain" }, { status: 400 });
   try {
-    const result = await inspectDomain(domain, { customSelector: url.searchParams.get("selector") || undefined });
+    const result = await inspectDomain(url.searchParams.get("domain") || domain, { customSelector: url.searchParams.get("selector") || undefined });
     return NextResponse.json(result);
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Check failed" }, { status: 500 });
