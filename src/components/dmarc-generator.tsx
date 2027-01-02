@@ -40,7 +40,7 @@ export function DmarcGenerator() {
     const warnings: string[] = [];
     if (!ruaList.length) warnings.push("No rua address: you will not receive aggregate reports, which are how you see who sends mail for your domain.");
     for (const e of [...ruaList, ...rufList]) if (!EMAIL_RE.test(e)) warnings.push(`"${e}" does not look like an email address.`);
-    if (policy !== "none" && pct.trim() !== "" && pctNum < 100) warnings.push(`pct=${pctNum} applies the ${policy} policy to only part of failing mail.`);
+    if (policy !== "none" && pct.trim() !== "" && pctNum < 100) warnings.push("pct=" + pctNum + " is deprecated under RFC 9989. Omit pct from new records and use t=y to test a policy.");
     const d = cleanDomain(domain);
     return { record: parts.join("; "), host: `_dmarc.${d || "yourdomain.com"}`, warnings };
   }, [domain, policy, sp, pct, rua, ruf, adkim, aspf]);
@@ -75,7 +75,7 @@ export function DmarcGenerator() {
           </select>
         </label>
         <label className="grid gap-1 text-sm">
-          <span className="font-medium">Percentage of failing mail the policy applies to (pct)</span>
+          <span className="font-medium">Legacy percentage (pct, deprecated; leave at 100 to omit it)</span>
           <input className="input" type="number" min={0} max={100} value={pct} onChange={(e) => setPct(e.target.value)} />
         </label>
         <label className="grid gap-1 text-sm">

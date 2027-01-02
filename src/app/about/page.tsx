@@ -23,7 +23,7 @@ export default function AboutPage() {
       <h2 className="text-2xl font-semibold mt-10">What the checks do</h2>
       <ul className="muted mt-3 grid gap-2 list-disc pl-5 leading-relaxed">
         <li>Look up a domain&apos;s SPF record, validate its syntax, flag multiple SPF records, and count DNS lookups recursively against the RFC 7208 limit of 10.</li>
-        <li>Read the DMARC record at _dmarc and report the policy, subdomain policy, pct, alignment mode, and reporting addresses.</li>
+        <li>Read the DMARC record at _dmarc and report the policy, subdomain and non-existent subdomain policies, test mode, alignment mode, and reporting addresses under RFC 9989.</li>
         <li>Probe common DKIM selectors, plus a custom selector you provide, and flag missing or revoked keys.</li>
         <li>Check the domain&apos;s mail server IPs against DNS blacklists such as Spamhaus ZEN, SpamCop, Barracuda, and SORBS.</li>
         <li>Check MX, MTA-STS, BIMI, and TLS certificate expiry, then turn problems into copy-paste DNS fixes.</li>

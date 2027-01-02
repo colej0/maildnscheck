@@ -56,7 +56,7 @@ function RecordTable({ records, label }: { records: FixGuideRecord[]; label: str
 
 export function FixGuide({ guide }: { guide: FixGuideContent }) {
   return (
-    <article className="container-dg py-14 max-w-4xl">
+    <article className="fix-guide container-dg py-14 max-w-4xl">
       <p className="text-sm text-[var(--accent)] font-semibold">{guide.eyebrow}</p>
       <h1 className="text-4xl font-semibold mt-2">{guide.title}</h1>
       <p className="muted text-sm mt-3">

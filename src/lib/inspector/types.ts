@@ -47,6 +47,10 @@ export type DmarcResult = {
   valid: boolean;
   policy: "none" | "quarantine" | "reject" | null;
   subdomainPolicy: "none" | "quarantine" | "reject" | null;
+  nonExistentSubdomainPolicy?: "none" | "quarantine" | "reject" | null;
+  psd?: "y" | "n" | "u" | null;
+  testMode?: "y" | "n" | null;
+  warnings?: string[];
   pct: number | null;
   rua: string[];
   ruf: string[];

@@ -20,7 +20,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const guide = getGuide(slug);
   if (!guide) notFound();
   return (
-    <article className="container-dg py-14 max-w-3xl">
+    <article className="fix-guide container-dg py-14 max-w-3xl">
       <p className="text-sm text-[var(--accent)] font-semibold">{guide.platform}</p>
       <h1 className="text-4xl font-semibold mt-2">{guide.title}</h1>
       <p className="muted text-sm mt-3">

@@ -6,6 +6,7 @@ const POLICIES = new Set(["none", "quarantine", "reject"]);
 export function parseDmarcRecord(record: string): Omit<DmarcResult, "present" | "record"> {
   const tags: Record<string, string> = {};
   const errors: string[] = [];
+  const warnings: string[] = [];
   const parts = record
     .split(";")
     .map((part) => part.trim())
@@ -26,10 +27,33 @@ export function parseDmarcRecord(record: string): Omit<DmarcResult, "present" | 
     errors.push("DMARC record must start with v=DMARC1");
   }
 
-  const policyRaw = (tags.p ?? "").toLowerCase();
+  // RFC 9989 treats an omitted p= tag as p=none.
+  const policyRaw = (tags.p === undefined ? "none" : tags.p).toLowerCase();
   const policy = POLICIES.has(policyRaw) ? (policyRaw as DmarcResult["policy"]) : null;
   if (!policy) {
     errors.push("DMARC record is missing a valid p= policy (none, quarantine, or reject)");
+  }
+
+  const npRaw = (tags.np ?? "").toLowerCase();
+  let nonExistentSubdomainPolicy: DmarcResult["policy"] = null;
+  if (tags.np !== undefined) {
+    if (POLICIES.has(npRaw)) {
+      nonExistentSubdomainPolicy = npRaw as DmarcResult["policy"];
+    } else {
+      errors.push(`Invalid DMARC np=${tags.np} (expected none, quarantine, or reject)`);
+    }
+  }
+
+  const psdRaw = (tags.psd === undefined ? "u" : tags.psd).toLowerCase();
+  const psd = psdRaw === "y" || psdRaw === "n" || psdRaw === "u" ? psdRaw : null;
+  if (!psd) {
+    errors.push(`Invalid DMARC psd=${tags.psd} (expected y, n, or u)`);
+  }
+
+  const tRaw = (tags.t === undefined ? "n" : tags.t).toLowerCase();
+  const testMode = tRaw === "y" || tRaw === "n" ? tRaw : null;
+  if (!testMode) {
+    errors.push(`Invalid DMARC t=${tags.t} (expected y or n)`);
   }
 
   const spRaw = (tags.sp ?? "").toLowerCase();
@@ -40,13 +64,17 @@ export function parseDmarcRecord(record: string): Omit<DmarcResult, "present" | 
 
   let pct: number | null = 100;
   if (tags.pct !== undefined) {
-    const parsed = Number(tags.pct);
-    if (!Number.isInteger(parsed) || parsed < 0 || parsed > 100) {
-      errors.push(`Invalid DMARC pct=${tags.pct}`);
-      pct = null;
-    } else {
-      pct = parsed;
-    }
+    const value = tags.pct.trim();
+    const parsed = Number(value);
+    pct = /^[0-9]+$/.test(value) && parsed >= 0 && parsed <= 100 ? parsed : null;
+  }
+  const deprecatedTags = ["pct", "rf", "ri"].filter((tag) => tags[tag] !== undefined);
+  for (const tag of deprecatedTags) {
+    warnings.push(
+      tag === "pct"
+        ? "DMARC pct is deprecated: RFC 9989 removed this tag. The record is still accepted; consider removing pct and using t=y when testing a policy."
+        : `DMARC ${tag} is deprecated: RFC 9989 removed this tag. The record is still accepted.`,
+    );
   }
 
   const rua = splitMailto(tags.rua);
@@ -60,6 +88,10 @@ export function parseDmarcRecord(record: string): Omit<DmarcResult, "present" | 
     valid: errors.length === 0,
     policy,
     subdomainPolicy,
+    nonExistentSubdomainPolicy,
+    psd,
+    testMode,
+    warnings,
     pct,
     rua,
     ruf,

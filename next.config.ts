@@ -1,8 +1,22 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 import { buildCsp } from "./src/lib/csp";
 import { LEGACY_REDIRECTS } from "./src/lib/legacy-redirects";
 
 const nextConfig: NextConfig = {
+  webpack(config, { dev, isServer }) {
+    // Runs for every Next.js build, including hosts that call next build directly.
+    // Next.js 15 targets modern browsers, which already provide these APIs.
+    // Leave Next's separate nomodule polyfill bundle unchanged.
+    if (!dev && !isServer) {
+      config.module.rules.push({
+        test: /next[\\/]dist[\\/]build[\\/]polyfills[\\/]polyfill-module\.js$/,
+        enforce: "post",
+        use: [path.join(process.cwd(), "scripts", "empty-polyfill-loader.cjs")],
+      });
+    }
+    return config;
+  },
   serverExternalPackages: ["@prisma/client", "bcryptjs", "@domaincanary/dmarc-rua"],
   poweredByHeader: false,
   // Put metadata in <head> for browsers, Googlebot, and social scrapers alike.

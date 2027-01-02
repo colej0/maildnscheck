@@ -33,7 +33,7 @@ export default async function DomainDetailPage({ params }: { params: Promise<{ i
   const passed = reports.reduce((sum, report) => sum + report.passedMessages, 0);
   const passRate = total ? Math.round((passed / total) * 100) : null;
   const rua = ruaAddressForToken(domain.ruaToken);
-  const dmarcSnippet = `v=DMARC1; p=quarantine; rua=mailto:${rua}; pct=100; adkim=r; aspf=r`;
+  const dmarcSnippet = `v=DMARC1; p=quarantine; rua=mailto:${rua}; adkim=r; aspf=r`;
 
   return (
     <div className="container-dg py-10 grid gap-6">

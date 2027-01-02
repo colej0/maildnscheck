@@ -4,7 +4,7 @@ import { dmarcCheckerFaqs as faqs } from "@/content/faqs";
 
 export const metadata = pageMetadata(
   "Free DMARC Record Checker & Policy Analyzer",
-  "Look up any domain's DMARC record for free. Check the policy (none, quarantine, reject), subdomain policy, pct, alignment mode, and rua/ruf reporting addresses.",
+  "Look up any domain's DMARC record for free. Check the policy (none, quarantine, reject), subdomain policy, test mode, alignment mode, and rua/ruf reporting addresses.",
   "/dmarc-checker",
 );
 
@@ -25,7 +25,8 @@ export default function Page() {
         <ul className="grid gap-2">
           <li>• Whether a DMARC record exists at _dmarc.yourdomain.com</li>
           <li>• The policy (p=) and subdomain policy (sp=)</li>
-          <li>• The percentage tag (pct=) that controls how much failing mail the policy applies to</li>
+          <li>• The RFC 9989 tags np= (policy for non-existent subdomains), psd= (whether the domain is a public suffix), and t= (test mode)</li>
+          <li>• The deprecated pct= tag, which is accepted and reported as a notice rather than an error</li>
           <li>• DKIM and SPF alignment modes (adkim, aspf)</li>
           <li>• Aggregate (rua) and forensic (ruf) reporting addresses</li>
         </ul>

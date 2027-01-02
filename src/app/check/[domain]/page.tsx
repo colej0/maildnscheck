@@ -44,7 +44,7 @@ export default async function CheckPage({
   }
   const result = await inspectDomain(domain, { customSelector: selector });
   return (
-    <div className="container-dg py-10 grid gap-6">
+    <div className="check-page container-dg py-10 grid gap-6">
       <DomainGrader placeholder={domain} showSelector cta="Re-check" />
       <CheckReport result={result} showChromeCta />
     </div>

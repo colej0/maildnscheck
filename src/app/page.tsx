@@ -49,7 +49,7 @@ export default async function HomePage() {
       <section className="container-dg grid md:grid-cols-3 gap-4">
         {[
           ["SPF 10-lookup limit", "Recursive include counting with permerror detection before Gmail starts rejecting."],
-          ["DMARC that actually reports", "Policy, alignment, pct, rua/ruf, plus inbound RUA XML summaries."],
+          ["DMARC that actually reports", "Policy, alignment, test mode, rua/ruf, plus inbound RUA XML summaries."],
           ["Agency-scale monitoring", "Flat-rate portfolios, shareable client reports, Slack and email alerts."],
         ].map(([title, body]) => (
           <div key={title} className="card p-5">

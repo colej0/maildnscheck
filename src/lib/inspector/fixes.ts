@@ -46,7 +46,7 @@ export function generateFixes(
       title: dmarc.present ? "Strengthen DMARC and enable reporting" : "Publish a DMARC record",
       host: `_dmarc.${domain}`,
       type: "TXT",
-      value: `v=DMARC1; p=${policy}; rua=mailto:${rua}; ruf=mailto:${rua}; pct=100; adkim=r; aspf=r; fo=1`,
+      value: `v=DMARC1; p=${policy}; rua=mailto:${rua}; ruf=mailto:${rua}; adkim=r; aspf=r; fo=1`,
       note: "Start with p=none only if you still need a monitoring window. Google and Yahoo expect a published DMARC record; enforcement is p=quarantine or p=reject.",
     });
   }

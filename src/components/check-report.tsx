@@ -26,7 +26,7 @@ export function CheckReport({
   showChromeCta?: boolean;
 }) {
   return (
-    <div className="grid gap-6">
+    <div className="check-report grid gap-6">
       <div className="card p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <div className="text-sm muted mb-1">Live audit for</div>
@@ -99,7 +99,7 @@ export function CheckReport({
             {result.fixes.map((fix) => (
               <div key={fix.id} className="border border-[var(--line)] rounded-xl p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <div className="font-medium">{rebrandStoredCopy(fix.title)}</div>
                     <div className="text-xs muted mono mt-1">{fix.host} · {fix.type}</div>
                   </div>

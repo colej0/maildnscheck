@@ -124,13 +124,33 @@ export function collectIssues(result: Omit<InspectionResult, "score" | "grade" |
         fix: "After reviewing aggregate reports, raise the policy to p=quarantine and then p=reject.",
       });
     }
-    if (dmarc.pct !== null && dmarc.pct < 100) {
+    const deprecated = ["pct", "rf", "ri"].filter((tag) => dmarc.tags?.[tag] !== undefined);
+    if (deprecated.includes("pct") || (dmarc.pct !== null && dmarc.pct < 100)) {
+      const value = dmarc.tags?.pct ?? String(dmarc.pct);
       issues.push({
         id: "dmarc-pct",
-        severity: "medium",
-        title: `DMARC pct=${dmarc.pct} applies the policy to only part of mail`,
-        detail: "A pct below 100 leaves a sampling window where failing messages are not quarantined or rejected.",
+        severity: "info",
+        title: `DMARC pct=${value} is deprecated`,
+        detail: "RFC 9989 removed the pct tag. This record is still accepted and this notice does not reduce your score. You can remove pct when you next update the record; use t=y to test a policy.",
       });
+    }
+    for (const tag of deprecated.filter((tag) => tag !== "pct")) {
+      issues.push({
+        id: `dmarc-${tag}`,
+        severity: "info",
+        title: `DMARC ${tag} is deprecated`,
+        detail: `RFC 9989 removed the ${tag} tag. This record is still accepted.`,
+      });
+    }
+    if (dmarc.testMode === "y" || (dmarc.testMode === undefined && dmarc.tags?.t?.toLowerCase() === "y")) {
+      if ([dmarc.policy, dmarc.subdomainPolicy, dmarc.nonExistentSubdomainPolicy].some((policy) => policy === "quarantine" || policy === "reject")) {
+        issues.push({
+          id: "dmarc-test-mode",
+          severity: "info",
+          title: "DMARC policy is in test mode (t=y)",
+          detail: "Under RFC 9989, t=y asks receivers to apply one level less than the stated enforcement policy. Remove t=y or set t=n when you are ready to enforce the full policy.",
+        });
+      }
     }
     if (dmarc.rua.length === 0) {
       issues.push({

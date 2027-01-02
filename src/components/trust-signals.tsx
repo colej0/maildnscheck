@@ -21,7 +21,9 @@ export function TrustSignals() {
             Email authentication checks follow the published standards:{" "}
             <a className={link} href="https://www.rfc-editor.org/rfc/rfc7208">SPF (RFC 7208)</a>,{" "}
             <a className={link} href="https://www.rfc-editor.org/rfc/rfc6376">DKIM (RFC 6376)</a>, and{" "}
-            <a className={link} href="https://www.rfc-editor.org/rfc/rfc7489">DMARC (RFC 7489)</a>.
+            <a className={link} href="https://www.rfc-editor.org/rfc/rfc9989">DMARC (RFC 9989)</a>. DMARC reporting is defined in{" "}
+            <a className={link} href="https://www.rfc-editor.org/rfc/rfc9990">RFC 9990</a> and{" "}
+            <a className={link} href="https://www.rfc-editor.org/rfc/rfc9991">RFC 9991</a>.
           </p>
         </div>
         <div className="card p-5">

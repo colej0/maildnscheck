@@ -31,7 +31,10 @@ export default function Page() {
             <li>• <span className="mono">v=DMARC1</span> identifies the record as DMARC and must come first.</li>
             <li>• <span className="mono">p</span> is the policy for the domain: none, quarantine, or reject.</li>
             <li>• <span className="mono">sp</span> is the policy for subdomains.</li>
-            <li>• <span className="mono">pct</span> is the percentage of failing mail the policy applies to (default 100).</li>
+            <li>• <span className="mono">np</span> is the policy for non-existent subdomains.</li>
+            <li>• <span className="mono">psd</span> indicates whether the domain is a public suffix: y, n, or u (default u).</li>
+            <li>• <span className="mono">t=y</span> puts the policy in test mode; the default is t=n.</li>
+            <li>• <span className="mono">pct</span> is deprecated and was removed in RFC 9989. New records should omit it.</li>
             <li>• <span className="mono">rua</span> and <span className="mono">ruf</span> are addresses for aggregate and failure reports.</li>
             <li>• <span className="mono">adkim</span> and <span className="mono">aspf</span> set DKIM and SPF alignment to relaxed (r) or strict (s).</li>
           </ul>
